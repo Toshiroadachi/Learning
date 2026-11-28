@@ -16,9 +16,19 @@ export function md(src) {
   const inline = s => esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
+    .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
   while (i < lines.length) {
     const l = lines[i];
+    if (/^\$\$\s*$/.test(l)) {   // 数式ブロック
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^\$\$\s*$/.test(lines[i])) buf.push(inline(lines[i++]));
+      i++;
+      html += `<div class="formula">${buf.join('<br>')}</div>`;
+      continue;
+    }
     if (/^```/.test(l)) {
       const buf = [];
       i++;
@@ -47,7 +57,7 @@ export function md(src) {
     }
     if (!l.trim()) { i++; continue; }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(```|#{1,4} |> |\||\s*[-*] |\s*\d+\. )/.test(lines[i])) buf.push(inline(lines[i++]));
+    while (i < lines.length && lines[i].trim() && !/^(```|\$\$|#{1,4} |> |\||\s*[-*] |\s*\d+\. )/.test(lines[i])) buf.push(inline(lines[i++]));
     html += `<p>${buf.join('<br>')}</p>`;
   }
   return html;

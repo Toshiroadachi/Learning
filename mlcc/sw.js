@@ -1,6 +1,6 @@
 // オフライン対応：アプリ本体はネットワーク優先（更新をすぐ反映）、オフライン時はキャッシュ
-const CACHE = 'mlccdojo-v1';
-const SHELL = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icon.svg', 'data/mat-lessons.js','data/meas-lessons.js','data/mkt-lessons.js','data/proc-lessons.js','data/rel-lessons.js','data/terms.js','js/ai.js','js/app.js','js/store.js','js/tools.js','js/util.js'];
+const CACHE = 'mlccdojo-v2';
+const SHELL = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icon.svg', 'data/book-dielectric.js','data/mat-lessons.js','data/meas-lessons.js','data/mkt-lessons.js','data/proc-lessons.js','data/rel-lessons.js','data/terms.js','js/ai.js','js/app.js','js/reader.js','js/store.js','js/tools.js','js/util.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

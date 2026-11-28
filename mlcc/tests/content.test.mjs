@@ -6,6 +6,7 @@ import { MEAS_LESSONS } from '../data/meas-lessons.js';
 import { REL_LESSONS } from '../data/rel-lessons.js';
 import { MKT_LESSONS } from '../data/mkt-lessons.js';
 import { TERMS } from '../data/terms.js';
+import { BOOK_DIELECTRIC, FIGURES } from '../data/book-dielectric.js';
 import { capCode, tempCode, voltCode, tolCode, sizeCode, fmtSI } from '../js/tools.js';
 
 const all = [...MAT_LESSONS, ...PROC_LESSONS, ...MEAS_LESSONS, ...REL_LESSONS, ...MKT_LESSONS];
@@ -56,4 +57,17 @@ assert.ok(Math.abs(C * 1e6 - 2.55) < 0.05, '容量の例');
 const AF = 8 * Math.exp(1.3 / 8.617e-5 * (1 / 358 - 1 / 423));
 assert.ok(AF > 5000 && AF < 5400, '加速係数の例 ' + AF);
 
+// 読み物
+let nb = 0; const bids = new Set();
+for (const c of BOOK_DIELECTRIC.chapters) {
+  assert.ok(!bids.has(c.id), 'book id 重複 ' + c.id); bids.add(c.id);
+  assert.ok(c.md.length > 50 && c.title, c.id);
+  assert.equal((c.md.match(/^\$\$\s*$/gm) || []).length % 2, 0, c.id + ' 数式ブロック');
+  for (const m of c.md.matchAll(/@@figure:(\w+)@@/g)) assert.ok(FIGURES[m[1]], '図 ' + m[1]);
+  assert.ok(!/\\[*_]/.test(c.md), c.id + ' エスケープ残り');
+  for (const q of c.quiz) { nb++; assert.equal(q.choices.length, 4, q.q); assert.equal(new Set(q.choices).size, 4, q.q); assert.ok(q.a >= 0 && q.a < 4 && q.exp); }
+  for (const l of c.links) assert.ok(/^https:\/\//.test(l.url) && l.label, c.id + ' link');
+  assert.ok(c.check.length >= 2, c.id + ' check');
+}
+console.log(`読み物: ${BOOK_DIELECTRIC.chapters.length} 章・クイズ ${nb}`);
 console.log(`OK: レッスン ${all.length}・クイズ ${nq}・用語 ${TERMS.length}`);
