@@ -239,3 +239,37 @@ details.guide[open] summary b::before { content: "▾ "; }
 .form label > select, .form > select, .form > input, .form > textarea, .form label > input, .form label > textarea { width: 100%; max-width: 100%; }
 select { text-overflow: ellipsis; }
 .lesson td:first-child { white-space: nowrap; }
+
+/* 読み物 */
+.formula { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.05em; background: var(--bg); border-left: 3px solid var(--primary); border-radius: 8px; padding: 10px 12px; margin: 10px 0; overflow-x: auto; line-height: 1.9; }
+.lesson sub, .lesson sup, .chat sub, .chat sup { font-size: .72em; }
+.reader-body { line-height: 1.85; }
+.reader-body h1 { font-size: 1.15em; line-height: 1.5; border-bottom: 2px solid var(--primary); padding-bottom: 6px; }
+.reader-head { margin-bottom: 4px; }
+.reader-nav { justify-content: space-between; }
+.book-cover { border-top: 4px solid var(--primary); }
+.mini-bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.mini-bar div { height: 100%; background: var(--primary); }
+details.sec summary { padding: 2px 0; }
+.links { padding-left: 1.2em; margin: 6px 0; font-size: .86rem; }
+.links li { margin: 4px 0; overflow-wrap: anywhere; }
+.srch { margin: 6px 0; }
+.srch .chips { margin: 2px 0 0; }
+.srch .chip { font-size: .72rem; padding: 2px 10px; }
+.checks { display: grid; gap: 6px; margin-top: 8px; }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; padding: 6px 8px; border-radius: 8px; background: var(--bg); cursor: pointer; }
+.chk input { margin-top: 4px; flex: none; }
+.chk input:checked + span { color: var(--muted); }
+.sel-ask { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 25; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.figwrap { margin: 10px 0; }
+.fig { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.fig rect { stroke-width: 1.5; }
+.fig .prob rect, .fig rect.sw.prob { fill: var(--ng-bg); stroke: var(--ng); }
+.fig .fix rect, .fig rect.sw.fix { fill: var(--ok-bg); stroke: var(--ok); }
+.fig .cost rect, .fig rect.sw.cost { fill: color-mix(in srgb, var(--warn) 14%, var(--card)); stroke: var(--warn); }
+.fig text { fill: var(--text); text-anchor: middle; }
+.fig .ft { font-size: 12.5px; font-weight: 700; }
+.fig .fs { font-size: 11px; }
+.fig .l { text-anchor: start; }
+.fig .fl { stroke: var(--muted); stroke-width: 2; }
+.fig .fa { fill: var(--muted); }

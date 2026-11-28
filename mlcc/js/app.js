@@ -7,6 +7,7 @@ import { MKT_LESSONS } from '../data/mkt-lessons.js';
 import { TERMS } from '../data/terms.js';
 import { TOOLS, renderTool } from './tools.js';
 import * as AI from './ai.js';
+import { allBooks, bookStatus, bookWrongQuizzes, renderShelf, renderToc, renderChapter, renderBookTest } from './reader.js';
 import { esc, md, toast } from './util.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -43,12 +44,15 @@ function trackProgress(t) {
 function route() {
   const hash = location.hash || '#/home';
   const [, name, arg] = hash.match(/^#\/(\w+)\/?(.*)$/) || [, 'home', ''];
-  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', review: 'courses', aiq: 'courses', cards: 'cards', terms: 'cards', tools: 'tools', ai: 'ai', settings: 'settings' };
+  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', review: 'courses', aiq: 'courses', book: 'courses', read: 'courses', btest: 'courses', cards: 'cards', terms: 'cards', tools: 'tools', ai: 'ai', settings: 'settings' };
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.route === tabOf[name]));
   window.scrollTo(0, 0);
-  const views = { home, courses, track, lesson, review, aiq, cards, terms, tools, ai, settings };
+  const views = { home, courses, track, lesson, review, aiq, cards, terms, tools, ai, settings, book, read, btest };
   (views[name] || home)(decodeURIComponent(arg || ''));
 }
+function book(id) { if (id) renderToc(view, id); else renderShelf(view); }
+function read(arg) { const [id, i] = arg.split('/'); renderChapter(view, id, i, renderQuiz); }
+function btest(arg) { renderBookTest(view, arg, renderQuiz); }
 window.addEventListener('hashchange', route);
 
 // ---------- AI 利用状況 ----------
@@ -109,6 +113,10 @@ function home() {
       <div class="tiny muted" style="text-align:right">直近14日</div>
     </div>
     ${cardsTodo ? `<a class="card" href="#/cards" style="border-left:4px solid var(--primary)"><b>📇 今日の用語カード</b>：復習 ${cq.due.length} 枚・新規 ${cq.fresh.length} 枚<div class="tiny muted">覚えた用語 ${cq.learned}/${cq.total}</div></a>` : `<a class="card small" href="#/terms">📇 今日の用語カードは完了。覚えた用語 ${cq.learned}/${cq.total}（用語辞典を見る）</a>`}
+    ${allBooks().map(b => { const bs = bookStatus(b); const pos = st.bookPos[b.id]; return `<a class="card book-card" href="${pos != null ? `#/read/${b.id}/${pos}` : `#/book/${b.id}`}" style="border-left:5px solid var(--primary)">
+      <div class="row" style="flex-wrap:nowrap"><div class="ring" style="--p:${bs.pct};--tc:var(--primary)"><span>${bs.pct}%</span></div>
+      <div class="grow"><div><span class="tbadge">📘 読み物</span> <span class="small muted">${bs.read}/${bs.total} 章</span></div><div style="margin-top:2px"><b>${esc(b.title)}</b></div>
+      <div class="small muted">${pos != null ? '続き：' + esc(b.chapters[pos]?.title || '') : 'タップして読み始める'}</div></div></div></a>`; }).join('')}
     ${TRACK_IDS.map(t => { const p = trackProgress(t); const T = TRACKS[t]; return `
       <a class="card track-${t}" href="#/lesson/${p.next.id}" style="border-left:5px solid var(--tc)">
         <div class="row" style="flex-wrap:nowrap"><div class="ring" style="--p:${p.pct}"><span>${p.pct}%</span></div>
@@ -135,6 +143,8 @@ function courses() {
       <div class="row-between"><span class="tbadge">${T.icon} ${T.name}</span><span class="small muted">${p.pct}%</span></div>
       <div class="small" style="margin-top:4px">${esc(T.desc)}</div><div class="progress"><div style="width:${p.pct}%;background:var(--tc)"></div></div>
       <div class="tiny muted">レッスン ${p.done}/${p.total}・クイズ ${p.qOk}/${p.qTotal}</div></a>`; }).join('')}
+    <a class="tile" href="#/book" style="margin-bottom:10px;border-left:5px solid var(--primary)"><div class="row-between"><span class="tbadge">📘 読み物</span><span class="small muted">${allBooks().length} 冊</span></div>
+      <div class="small" style="margin-top:4px">資料を本のように読み、章ごとに AI 先生・関連リンク・理解チェック・クイズで 100% の理解をめざす。自分の資料も取り込めます。</div></a>
     <div class="card small"><b>おすすめの順番</b>：材料 → プロセス → 電気特性と測定 → 信頼性 → 市場。業務に近いコースから始めても大丈夫です。各レッスンの「AI 先生」で深掘り・数値例・業務での使い方を聞けます。</div>
     <div class="grid2"><a class="tile" href="#/review">🔁 クイズの復習</a><a class="tile" href="#/aiq">✨ AI が作った問題（${st.aiQuiz.length}）</a></div>`;
 }
@@ -221,17 +231,19 @@ function lesson(id) {
 
 // ---------- クイズ ----------
 function shuffleIdx(n) { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// クイズ文の化学記号：V_O•• → V<sub>O</sub>••、^× や ^{1/2} → 上付き
+const chem = t => esc(t).replace(/([A-Za-z\]])_([A-Z][A-Za-z]?|O2|\{[^}]*\})/g, (_, a, b) => `${a}<sub>${b.replace(/[{}]/g, '')}</sub>`).replace(/\^(\{[^}]*\}|×|•+|′|″)/g, (_, b) => `<sup>${b.replace(/[{}]/g, '')}</sup>`);
 function renderQuiz(box, qs) {
   const st = getState();
   box.innerHTML = qs.map((q, qi) => { const order = shuffleIdx(q.choices.length); const prev = st.quiz[q.key];
-    return `<div class="panel" data-q="${qi}"><div class="quiz-q">Q${qi + 1}. ${esc(q.q)}${prev?.ok ? ' <span class="pill done">✓</span>' : ''}</div><div class="opts">${order.map(ci => `<button class="opt" data-c="${ci}">${esc(q.choices[ci])}</button>`).join('')}</div><div class="fbx"></div></div>`; }).join('');
+    return `<div class="panel" data-q="${qi}"><div class="quiz-q">Q${qi + 1}. ${chem(q.q)}${prev?.ok ? ' <span class="pill done">✓</span>' : ''}</div><div class="opts">${order.map(ci => `<button class="opt" data-c="${ci}">${chem(q.choices[ci])}</button>`).join('')}</div><div class="fbx"></div></div>`; }).join('');
   box.onclick = e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
     const p = b.closest('[data-q]'); const q = qs[+p.dataset.q]; const ci = +b.dataset.c;
     const ok = ci === q.a;
     p.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (+o.dataset.c === q.a) o.classList.add('correct'); });
     if (!ok) b.classList.add('wrong');
-    p.querySelector('.fbx').innerHTML = `<div class="fb ${ok ? 'ok' : 'ng'}">${ok ? '⭕ 正解！' : '❌ 不正解'}　${esc(q.exp)}</div>`;
+    p.querySelector('.fbx').innerHTML = `<div class="fb ${ok ? 'ok' : 'ng'}">${ok ? '⭕ 正解！' : '❌ 不正解'}　${chem(q.exp)}</div>`;
     const prev = st.quiz[q.key] || {};
     st.quiz[q.key] = { ok: ok || !!prev.ok, wrongLast: !ok, ts: Date.now(), wrong: (prev.wrong || 0) + (ok ? 0 : 1) };
     save(); logActivity('quiz', q.key);
@@ -240,6 +252,7 @@ function renderQuiz(box, qs) {
 function wrongQuizzes() {
   const st = getState(); const out = [];
   for (const l of allLessons()) l.quiz.forEach((q, i) => { const r = st.quiz[`${l.id}-${i}`]; if (r && r.wrongLast) out.push({ ...q, key: `${l.id}-${i}` }); });
+  out.push(...bookWrongQuizzes());
   for (const q of st.aiQuiz) { const r = st.quiz[q.id]; if (r && r.wrongLast) out.push({ ...q, key: q.id }); }
   return out;
 }
@@ -452,7 +465,8 @@ function ai(arg) {
     const lines = TRACK_IDS.map(t => { const p = trackProgress(t); const wrongN = TRACKS[t].lessons.reduce((a, l) => a + l.quiz.filter((_, i) => st.quiz[`${l.id}-${i}`]?.wrongLast).length, 0); return `- ${TRACKS[t].name}: レッスン ${p.done}/${p.total}、クイズ正解 ${p.qOk}/${p.qTotal}、最後に間違えた問題 ${wrongN}`; });
     const weak = allLessons().map(l => ({ l, w: l.quiz.reduce((a, _, i) => a + (st.quiz[`${l.id}-${i}`]?.wrong || 0), 0) })).filter(x => x.w).sort((a, b) => b.w - a.w).slice(0, 5).map(x => `${x.l.title}（誤答 ${x.w}）`);
     const cq = cardQueue();
-    return `## 学習状況\n${lines.join('\n')}\n- 用語カード: 覚えた ${cq.learned}/${cq.total}\n- 連続学習 ${streak()} 日\n- 誤答の多いレッスン: ${weak.join('、') || 'なし'}\n- 説明チェックの最近の点数: ${st.feyn.slice(-5).map(f => `${f.topic} ${f.score}点`).join('、') || 'なし'}`;
+    const books = allBooks().map(b => { const x = bookStatus(b); return `- 読み物「${b.title}」: 理解度 ${x.pct}%、${x.read}/${x.total} 章読了、クイズ正解 ${x.quizOk}/${x.nQuiz}`; });
+    return `## 学習状況\n${lines.join('\n')}\n${books.join('\n')}\n- 用語カード: 覚えた ${cq.learned}/${cq.total}\n- 連続学習 ${streak()} 日\n- 誤答の多いレッスン: ${weak.join('、') || 'なし'}\n- 説明チェックの最近の点数: ${st.feyn.slice(-5).map(f => `${f.topic} ${f.score}点`).join('、') || 'なし'}`;
   };
   w.innerHTML = `<p class="small muted">学習記録をもとに、次に何を学ぶとよいか、業務で試せる小さな実践を AI が提案します。</p>
     <div class="card"><pre class="code" style="white-space:pre-wrap">${esc(summary())}</pre></div>

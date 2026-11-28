@@ -24,6 +24,12 @@ function fresh() {
     aiNotes: {},     // lessonId -> [{ kind, text, ts }] AI 先生の回答を保存
     chats: {},       // 技術相談の履歴
     feyn: [],        // 説明チェックの記録 { ts, topic, score }
+    books: [],       // 取り込んだ資料 { id, title, subtitle, meta, chapters: [{ id, title, md }], ts }
+    bookRead: {},    // 'bookId:chapterId' -> { ts }
+    bookCheck: {},   // 'bookId:chapterId' -> [true, false, ...]（理解チェック）
+    bookPos: {},     // bookId -> 最後に読んだ章の番号
+    bookFeyn: {},    // 'bookId:chapterId' -> 説明チェックの最高点
+    readerFont: 1,   // 本文の文字サイズ倍率
     log: [],         // { ts, kind, id }
     aiUsage: [],     // { ts, provider, model, in, out }
   };
