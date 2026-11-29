@@ -281,3 +281,41 @@ export async function askLesson({ track, title, text, question, history = [] }) 
   const out = await chatText(TUTOR_SYSTEM + '\n- 受講者は上のレッスンを読んでいる途中です。レッスンの内容に沿って、たとえや小さな例（データのビフォー・アフターや式と結果）を使って、かみくだいて説明してください。', msgs);
   return { text: out, messages: [...msgs, { role: 'assistant', content: out }] };
 }
+
+// ---------- 作りたいもの → 要件・手順（自分の業務をプロジェクトにする） ----------
+const PLAN_SCHEMA = obj({
+  title: str, summary: str, tools: str,
+  requirements: arr(str),
+  data: arr(obj({ name: str, columns: str, where: str })),
+  steps: arr(obj({ tool: { type: 'string', enum: ['pq', 'bi', 'apps', 'automate', 'excel', 'sharepoint'] }, title: str, what: str, pc: str, formula: str, check: str })),
+  pitfalls: arr(str), publish: arr(str), related: arr(str), first_action: str,
+});
+const PLAN_SYSTEM = `あなたは Microsoft Power Platform と Excel の実務コンサルタント兼トレーナーです。日本語で答えます。
+受講者は会社員で、スマホのアプリで Excel パワークエリ・Power BI（DAX）・Power Apps（Power Fx）を学んでいます。
+受講者が書いた「業務で作りたいもの」を、会社の Windows PC で自力で作れるように、実務プロジェクトの形に分解してください。
+
+出力の指針:
+- title: 短いプロジェクト名。summary: 何を作り、何が楽になるか（2〜3文）。tools: どのツールを、なぜ選ぶか（例:「データの整形はパワークエリ、見える化は Power BI」）。必要以上にツールを増やさない。
+- requirements: 完成の条件（4〜7個。検証できる書き方で）。足りない情報があれば「（要確認）〜」として含める。
+- data: 必要なデータ（名前・主な列・どこにあるか/どこに作るか）。
+- steps: 作業手順を5〜10個。順番が大事。各ステップに:
+  - tool: pq / bi / apps / automate / excel / sharepoint
+  - what: 何をするか（1〜2文）
+  - pc: Windows PC での操作（日本語版の画面表記でクリックする場所を「→」でつなぐ）
+  - formula: そのステップで書く M / DAX / Power Fx の式（なければ空文字）。列名・表名は data に合わせる
+  - check: できたかの確かめ方（例: 行数が〇件になる、カードの値が Excel の SUM と一致）
+- pitfalls: つまずきやすい点 3〜5個。publish: 共有・公開・更新・権限・運用で決めること 3〜5個。
+- related: 下の「学習コンテンツ一覧」から、先に復習すると良いものの ID を最大5個（一覧にない ID は書かない）。
+- first_action: 今日まず最初にやること（1文）。
+社外秘の具体名は不要。受講者の書いた内容が曖昧でも、よくある前提を置いて具体的に作る（前提は requirements の「（要確認）」に書く）。`;
+export async function planProject(want, catalog) {
+  const r = await chatJSON(PLAN_SYSTEM, `## 作りたいもの\n${want}\n\n## 学習コンテンツ一覧（ID: タイトル）\n${catalog}`, PLAN_SCHEMA, { effort: 'medium', maxTokens: 16000 });
+  if (!r.steps?.length) throw new Error('手順を作れませんでした。もう少し具体的に書いて、もう一度お試しください。');
+  return r;
+}
+export async function askPlan(plan, question, history = []) {
+  const ctx = `次のプロジェクト計画について、受講者が質問します。PC での具体的な操作と式で、短く答えてください。\n\n${JSON.stringify(plan).slice(0, 12000)}`;
+  const messages = [...history, { role: 'user', content: question }];
+  const text = await chatText(TUTOR_SYSTEM + '\n\n' + ctx, messages, { effort: 'low', maxTokens: 3000 });
+  return { text, messages: [...messages, { role: 'assistant', content: text }] };
+}

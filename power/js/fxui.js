@@ -26,7 +26,7 @@ export function valueHTML(v) {
 }
 
 // 共通の Studio 部品
-function studio(root, { app, ex, editable, initial, onFormula, title }) {
+export function studio(root, { app, ex, editable, initial, onFormula, title }) {
   let curCtl = ex?.target.control || app.def.screens[0].controls.find(c => c.type !== 'Label')?.name || app.def.screens[0].controls[0].name;
   let curProp = ex?.target.prop || 'Text';
   if (ex?.screen) app.screen = ex.screen;
