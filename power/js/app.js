@@ -16,8 +16,10 @@ import { baseModel } from './daxgrade.js';
 import { displayVal } from './dax.js';
 import * as M from './mlang.js';
 import * as AI from './ai.js';
-import { PROJECTS, stepEx, projectOfStep } from './projects-core.js';
+import { PROJECTS, stepEx, projectOfStep, findChallenge, challengeItems } from './projects-core.js';
 import { renderProjects, renderProject, projectStatus } from './projects-ui.js';
+import { renderDrill } from './drills-ui.js';
+import { renderPlan } from './plan-ui.js';
 import { esc, md, toast } from './util.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -35,7 +37,7 @@ const allExercises = () => {
   for (const ex of getState().aiEx) out.push(ex);
   return out;
 };
-const findEx = id => { const pj = projectOfStep(id); if (pj) return stepEx(pj, pj.steps.findIndex(s => s.id === id)); return allExercises().find(e => e.id === id); };
+const findEx = id => { const ch = findChallenge(id); if (ch) return ch; const pj = projectOfStep(id); if (pj) return stepEx(pj, pj.steps.findIndex(s => s.id === id)); return allExercises().find(e => e.id === id); };
 const findLesson = id => { for (const t of TRACK_IDS) { const l = TRACKS[t].lessons.find(x => x.id === id); if (l) return { ...l, track: t }; } return null; };
 const trackOf = id => TRACK_IDS.find(t => id.startsWith(t === 'apps' ? 'ap' : t)) || 'pq';
 
@@ -63,11 +65,11 @@ function route() {
   current = null;
   const hash = location.hash || '#/home';
   const [, name, arg] = hash.match(/^#\/(\w+)\/?(.*)$/) || [, 'home', ''];
-  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', ex: 'courses', ref: 'courses', pc: 'courses', review: 'courses', play: 'play', ai: 'ai', settings: 'settings', proj: 'proj' };
+  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', ex: 'courses', ref: 'courses', pc: 'courses', review: 'courses', play: 'play', ai: 'ai', settings: 'settings', proj: 'proj', drill: 'proj' };
   if (name === 'ex' && arg.startsWith('pj-')) tabOf.ex = 'proj';
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.route === tabOf[name]));
   window.scrollTo(0, 0);
-  const views = { home, courses, track, lesson, ex: exercise, play, ref, pc, ai, review, settings, proj: a => a ? renderProject(view, a, { renderQuiz }) : renderProjects(view) };
+  const views = { home, courses, track, lesson, ex: exercise, play, ref, pc, ai, review, settings, proj: a => a ? renderProject(view, a, { renderQuiz, download, csvFor }) : renderProjects(view), drill: a => renderDrill(view, a) };
   (views[name] || home)(decodeURIComponent(arg));
 }
 window.addEventListener('hashchange', route);
@@ -128,6 +130,8 @@ function home() {
     <div class="grid2">
       <a class="tile" href="#/play/pq"><div class="t">🧪 練習場</div><div class="small muted">M・DAX・Power Fx を自由に書いて試す（採点なし）</div></a>
       <a class="tile" href="#/ai"><div class="t">🤖 AI に相談</div><div class="small muted">実務の悩み相談・数式の解説・演習問題の自動作成</div></a>
+      <a class="tile" href="#/drill"><div class="t">🧠 設計ドリル</div><div class="small muted">依頼を読んで「どの機能を・どの順で」を素早く判断する練習</div></a>
+      <a class="tile" href="#/ai/plan"><div class="t">🏗 作りたいもの → 手順</div><div class="small muted">自分の業務で作りたいものを書くと、AI が要件・手順・PC の操作に分解</div></a>
       <a class="tile" href="#/pc/pq"><div class="t">💻 PC で実践</div><div class="small muted">サンプル CSV をダウンロードして、会社の PC で同じ操作を再現</div></a>
       <a class="tile" href="#/ref/pq"><div class="t">📖 関数辞典・ショートカット</div><div class="small muted">M・DAX・Power Fx の関数と PC の操作</div></a>
     </div>`;
@@ -234,13 +238,13 @@ function exercise(id) {
   const t = ex.track; const T = TRACKS[t]; const st = getState();
   const l = ex.lesson ? findLesson(ex.lesson) : null;
   const pj = ex.project ? PROJECTS.find(p => p.id === ex.project) : null;
-  const siblings = pj ? pj.steps : l ? l.ex : st.aiEx.filter(e => e.track === t);
+  const siblings = pj ? (ex.challenge ? challengeItems(pj) : pj.steps) : l ? l.ex : st.aiEx.filter(e => e.track === t);
   const next = siblings[siblings.indexOf(siblings.find(e => e.id === id)) + 1];
   let attempts = 0;
   view.innerHTML = `<div class="track-${t}">
-    <div class="row-between" style="margin-bottom:6px"><a href="${pj ? `#/proj/${pj.id}` : l ? `#/lesson/${l.id}` : `#/track/${t}`}" class="small">← ${pj ? esc(pj.title) : l ? esc(l.title) : T.short}</a><span class="tbadge">${T.icon} ${pj ? `実務 STEP ${ex.step + 1}/${pj.steps.length}` : ex.ai ? 'AI 演習' : '演習'}</span></div>
+    <div class="row-between" style="margin-bottom:6px"><a href="${pj ? `#/proj/${pj.id}` : l ? `#/lesson/${l.id}` : `#/track/${t}`}" class="small">← ${pj ? esc(pj.title) : l ? esc(l.title) : T.short}</a><span class="tbadge">${T.icon} ${pj ? ex.challenge ? `🔥 ヒントなし ${ex.step + 1}/${siblings.length}` : `実務 STEP ${ex.step + 1}/${pj.steps.length}` : ex.ai ? 'AI 演習' : '演習'}</span></div>
     <h1>${esc(ex.title)} ${st.ex[id]?.passed ? '<span class="pill done">✓ 合格済み</span>' : ''}</h1>
-    ${pj && ex.step > 0 ? `<p class="tiny muted" style="margin-top:-4px">🔗 STEP ${ex.step} までの作業が終わった状態から始まります。</p>` : ''}
+    ${pj && ex.challenge ? `<p class="tiny muted" style="margin-top:-4px">🔥 ヒントなしモード：手順も関数名も出しません。依頼の内容から、自分で操作・式を考えて作ります。結果が合っていれば、やり方は自由です。${t === 'pq' ? 'ソースのデータから始まります。' : ''}</p>` : pj && ex.step > 0 ? `<p class="tiny muted" style="margin-top:-4px">🔗 STEP ${ex.step} までの作業が終わった状態から始まります。</p>` : ''}
     <div class="prompt">${esc(ex.prompt)}</div>
     ${l || EXPLAIN[ex.lesson]?.steps?.[id] ? `<div class="row" style="margin-top:6px">${l ? `<a class="small" href="#/lesson/${l.id}">📖 解説を読み直す（${esc(l.title)}）</a>` : ''}</div>` : ''}
     ${EXPLAIN[ex.lesson]?.steps?.[id] ? `<details class="think"><summary>🧭 考え方（手順）を見る <span class="tiny muted">— 何をどの順にするか</span></summary><div class="lesson">${md(EXPLAIN[ex.lesson].steps[id])}</div></details>` : ''}
@@ -250,10 +254,10 @@ function exercise(id) {
     <div class="sticky-actions"><div class="btn-row" style="margin:0">
       <button class="btn primary" data-a="grade">✔ 採点する</button>
       ${t === 'bi' ? `<button class="btn" data-a="commit">${ex.kind === 'column' ? '列を追加' : 'メジャーを確定'}</button>` : ''}
-      <button class="btn sm" data-a="hint">💡 ヒント</button><button class="btn sm" data-a="answer">模範解答</button><button class="btn sm" data-a="reset">リセット</button></div></div>
+      ${ex.challenge ? '<button class="btn sm" data-a="answer">ギブアップ</button>' : '<button class="btn sm" data-a="hint">💡 ヒント</button><button class="btn sm" data-a="answer">模範解答</button>'}<button class="btn sm" data-a="reset">リセット</button></div></div>
     <div class="resbox"></div>
     <div class="aibox"></div>
-    ${pj ? `<div class="btn-row">${next ? `<a class="btn" href="#/ex/${next.id}">次のステップ →</a>` : ''}<a class="btn" href="#/proj/${pj.id}">${next ? 'プロジェクトに戻る' : '🏁 完成品を見る →'}</a></div>` : next ? `<div class="btn-row"><a class="btn" href="#/ex/${next.id}">次の演習 →</a></div>` : l ? `<div class="btn-row"><a class="btn" href="#/lesson/${l.id}">レッスンに戻る</a></div>` : ''}
+    ${pj ? `<div class="btn-row">${next ? `<a class="btn" href="#/ex/${next.id}">次の${ex.challenge ? '課題' : 'ステップ'} →</a>` : ''}<a class="btn" href="#/proj/${pj.id}">${next ? 'プロジェクトに戻る' : '🏁 完成品を見る →'}</a></div>` : next ? `<div class="btn-row"><a class="btn" href="#/ex/${next.id}">次の演習 →</a></div>` : l ? `<div class="btn-row"><a class="btn" href="#/lesson/${l.id}">レッスンに戻る</a></div>` : ''}
   </div>`;
   const work = $('.work');
   const saveDraft = v => { st.drafts[id] = v; save(); };
@@ -276,7 +280,8 @@ function exercise(id) {
       st.ex[id] = { passed: true, code: ws.code(), ts: Date.now() }; save(); logActivity('ex', id);
       res.innerHTML = `<div class="result ok">🎉 正解です！${r.note || ''}${t === 'apps' && r.n > 1 ? `（${r.n} 通りの入力すべてで一致）` : ''}</div>${ex.explain ? `<div class="card lesson" style="margin-top:8px"><h3>解説</h3>${md(ex.explain)}</div>` : ''}`;
       if (first) toast('合格！');
-      if (pj) res.insertAdjacentHTML('beforeend', next ? `<div class="btn-row"><a class="btn primary" href="#/ex/${next.id}">STEP ${ex.step + 2}「${esc(next.title)}」へ →</a></div>` : `<div class="result ok" style="margin-top:8px">🎉 すべてのステップが完成しました！</div><div class="btn-row"><a class="btn primary" href="#/proj/${pj.id}">🏁 完成品を見て、公開の準備へ →</a></div>`);
+      if (pj && ex.challenge) res.insertAdjacentHTML('beforeend', `<div class="btn-row">${next ? `<a class="btn primary" href="#/ex/${next.id}">次の課題へ →</a>` : ''}<a class="btn" href="#/proj/${pj.id}">プロジェクトに戻る</a></div>`);
+      else if (pj) res.insertAdjacentHTML('beforeend', next ? `<div class="btn-row"><a class="btn primary" href="#/ex/${next.id}">STEP ${ex.step + 2}「${esc(next.title)}」へ →</a></div>` : `<div class="result ok" style="margin-top:8px">🎉 すべてのステップが完成しました！</div><div class="btn-row"><a class="btn primary" href="#/proj/${pj.id}">🏁 完成品を見て、公開の準備へ →</a></div>`);
       if (AI.hasKey()) tutorBox('review');
     } else {
       res.innerHTML = `<div class="result ng">${r.isError ? '⚠ エラー' : '✗ まだ違います'}${r.test ? `（テスト「${esc(r.test)}」）` : ''}：${esc(r.msg)}</div>${t === 'pq' && r.want ? `<details class="card" style="margin-top:8px"><summary class="small"><b>期待される結果を見る</b></summary><div style="margin-top:6px">${gridHTML(r.want, { clickable: false, maxRows: 30 })}</div></details>` : ''}${attempts >= 3 ? '<p class="small muted">行き詰まったら「ヒント」や AI 先生、「模範解答」を使いましょう。</p>' : ''}`;
@@ -290,6 +295,7 @@ function exercise(id) {
     if (a === 'hint') res.innerHTML = `<div class="ai-box">💡 ${esc(ex.hint)}</div>`;
     if (a === 'reset' && confirm('最初の状態に戻しますか？')) { ws.reset(); delete st.drafts[id]; save(); res.innerHTML = ''; }
     if (a === 'answer') {
+      if (ex.challenge && attempts < 3) { res.innerHTML = `<div class="ai-box">🔥 ヒントなしモードでは、3回採点してからギブアップできます（あと ${3 - attempts} 回）。分からないときは、ガイド付きの「${pj ? esc(pj.title) : ''}」で同じ作業を見直しましょう。</div>`; return; }
       if (!confirm('模範解答を表示しますか？（自分で考えてからの方が身につきます）')) return;
       const lang = T.lang === 'm' ? 'powerquery' : T.lang;
       res.innerHTML = `<div class="card"><h3>模範解答</h3><pre class="code"><code>${esc(ex.solution)}</code></pre><p class="small muted">${t === 'pq' ? '操作の手順や列名が同じなら、ステップ名が違っても正解になります。' : '同じ結果になれば、別の書き方でも正解です。'}</p><div class="btn-row"><button class="btn sm" data-load>エディターに読み込む</button></div>${ex.explain ? md(ex.explain) : ''}</div>`;
@@ -317,7 +323,7 @@ function exercise(id) {
     box.onclick = e => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (k === 'ask') { const inp = box.querySelector('[data-q]'); if (!inp.value.trim()) return; ask('ask', inp.value.trim()); inp.value = ''; } else ask(k); };
     if (auto === 'review') { /* 合格時はボタンを押せば添削 */ }
   }
-  tutorBox();
+  if (!ex.challenge || st.ex[id]?.passed) tutorBox();
 }
 
 // ---------- 練習場 ----------
@@ -372,6 +378,13 @@ function csvFor(src) {
   if (kind === 'pq') { cols = PQ_SOURCES[name].cols; rows = PQ_SOURCES[name].rows; }
   else if (kind === 'pqmonth') { const s = PQ_SOURCES.売上明細; cols = s.cols; rows = s.rows.filter(r => r[1].startsWith(name)); }
   else if (kind === 'bi') { const tb = baseModel().tables[name]; cols = tb.cols; rows = tb.rows.map(r => cols.map(c => r[c])); }
+  else if (kind === 'app') {
+    // アプリのデータは演習の「今日」（2026/6/15）基準なので、PC で試す日に合わせて日付をずらす
+    const [, appId, tbl] = src.split(':'); const data = APPS[appId].data[tbl];
+    const now = new Date(); const shift = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 5, 15);
+    const mv = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(Date.parse(v + 'T00:00:00Z') + shift).toISOString().slice(0, 10) : v;
+    cols = Object.keys(data[0]); rows = data.map(r => cols.map(c => mv(r[c])));
+  }
   else { const data = APPS.expense.data[name] || APPS.catalog.data[name]; cols = Object.keys(data[0]); rows = data.map(r => cols.map(c => r[c])); }
   return '\uFEFF' + [cols, ...rows].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
@@ -404,12 +417,13 @@ function pc(t) {
 // ---------- AI ----------
 function ai(arg) {
   const [mode, sub] = (arg || '').split('/');
-  const tabs = [['chat', '💬 実務相談'], ['explain', '🔍 数式の解説'], ['gen', '✨ 演習を作る']];
-  const m = tabs.some(x => x[0] === mode) ? mode : 'chat';
+  const tabs = [['plan', '🏗 作りたいもの → 手順'], ['chat', '💬 実務相談'], ['explain', '🔍 数式の解説'], ['gen', '✨ 演習を作る']];
+  const m = tabs.some(x => x[0] === mode) ? mode : 'plan';
   view.innerHTML = `<h1>🤖 AI</h1><div class="chips" style="margin-bottom:8px">${tabs.map(([k, l]) => `<a class="chip ${k === m ? 'on' : ''}" href="#/ai/${k}">${l}</a>`).join('')}</div>
     ${AI.hasKey() ? '' : '<div class="card small">AI 機能を使うには <a href="#/settings">設定</a> で Claude または OpenAI の API キーを登録してください。利用料金は各社 API の従量課金で、ホーム画面に使った金額の目安が表示されます。</div>'}
     <div class="aiw"></div>`;
   const w = $('.aiw'); const st = getState();
+  if (m === 'plan') { renderPlan(w, sub); return; }
   if (m === 'chat') {
     const hist = st.chats.consult ||= [];
     w.innerHTML = `<p class="small muted">「毎月の CSV を自動で集計したい」「営業ごとの達成率を Power BI で出したい」「紙の点検表をアプリにしたい」など、実務の悩みを相談できます。PC での具体的な手順と式で答えます。<b>社外秘・個人情報は入力しないでください。</b></p>

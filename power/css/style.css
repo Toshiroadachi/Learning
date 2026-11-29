@@ -377,7 +377,7 @@ table.matrix td.errc { color: var(--ng); }
 .pc-steps li { margin: 6px 0; }
 .pc-steps li.done { color: var(--muted); text-decoration: line-through; }
 .dl { display: inline-flex; align-items: center; gap: 4px; }
-.tabbar { grid-template-columns: repeat(5, 1fr); }
+.tabbar { grid-template-columns: repeat(6, 1fr); }
 .phone .ctl .cname { display: none; }
 .phone .ctl.focus .cname { display: block; }
 .pqx-title b { display: none; }
@@ -425,3 +425,13 @@ details.think .lesson { margin-top: 6px; font-size: .9rem; }
 .kpi .kl { font-size: .72rem; color: var(--muted); }
 .dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; }
 .dcard { background: var(--card); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); min-width: 0; }
+.ch-card { border-top: 4px solid #f97316; }
+.pc-card { border-top: 4px solid var(--accent); }
+.order-opts .opt { position: relative; padding-left: 38px; }
+.order-opts .opt::before { content: attr(data-n); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+.order-opts .opt.picked { border-color: var(--primary); }
+.order-opts .opt.picked::before { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.plan-step { border-top: 1px solid var(--line); padding: 8px 0; }
+.plan-step.done > label b { text-decoration: line-through; color: var(--muted); }
+.plan-step pre.code { font-size: .74rem; white-space: pre-wrap; }
+#view > .opts { display: grid; gap: 8px; margin-top: 8px; }
