@@ -126,7 +126,7 @@ export function parse(src) {
       if (!t.q && isOp('(')) {
         nx(); const args = [];
         while (!isOp(')')) {
-          let a = expr();
+          let a = chain();   // 引数の中でも ; で動作をつなげられる（If(条件, Patch(…); Notify(…))）
           if (isWord('As')) { nx(); const nm = nx(); a = { t: 'as', e: a, name: nm.v }; }
           args.push(a);
           if (isOp(',')) nx(); else if (!isOp(')')) throw err(pk().k === 'eof' ? `${t.v}( のカッコが閉じていません。最後に ) を付けてください` : `関数の引数の区切り「,」か「)」が必要です${near(pk())}`);

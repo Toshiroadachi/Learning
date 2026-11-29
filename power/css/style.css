@@ -197,7 +197,7 @@ table.cmp th { font-size: .75rem; color: var(--muted); }
 .modal { background: var(--card); width: 100%; max-width: 760px; max-height: 85vh; overflow: auto; border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
 
 /* tab bar */
-.tabbar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(6, 1fr); background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
 .tabbar a { display: flex; flex-direction: column; align-items: center; padding: 6px 0 8px; font-size: .68rem; color: var(--muted); }
 .tabbar a span { font-size: 1.2rem; line-height: 1.3; }
 .tabbar a.active { color: var(--primary); font-weight: 600; }
@@ -397,3 +397,31 @@ details.think { margin: 8px 0; background: var(--card); border: 1px solid var(--
 details.think summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
 details.think .lesson { margin-top: 6px; font-size: .9rem; }
 .lesson table { display: block; overflow-x: auto; max-width: 100%; }
+
+/* ===== 実務プロジェクト ===== */
+.pj-hero { display: block; color: var(--text); border-left: 5px solid #f2c811; background: linear-gradient(90deg, color-mix(in srgb, #f2c811 12%, var(--card)), var(--card)); }
+.pj-row { display: block; color: var(--text); border-left: 5px solid var(--tc); }
+.mail { border-top: 4px solid var(--accent); }
+.mail-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.fin { border-top: 4px solid var(--ok); }
+.refresh { margin-top: 12px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
+.bars { display: grid; gap: 4px; margin: 6px 0; }
+.bar-row { display: grid; grid-template-columns: minmax(70px, 34%) 1fr auto; gap: 6px; align-items: center; font-size: .76rem; }
+.bar-row .bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .bt { background: var(--bg); border-radius: 4px; height: 14px; overflow: hidden; }
+.bar-row .bt i { display: block; height: 100%; background: var(--tc, var(--primary)); border-radius: 4px; }
+.bar-row .bv { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cols { display: flex; align-items: flex-end; gap: 2px; height: 130px; padding-top: 6px; overflow-x: auto; }
+.cols .col { flex: 1 0 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.cols .col i { display: block; width: 100%; background: var(--tc, var(--primary)); border-radius: 3px 3px 0 0; }
+.cols .col span { font-size: .52rem; color: var(--muted); writing-mode: vertical-rl; height: 30px; margin-top: 2px; }
+.dash { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.dash-head { display: flex; justify-content: space-between; align-items: center; background: #f2c811; color: #222; padding: 6px 10px; }
+.dash .slicers { padding: 8px 10px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dash-body { padding: 8px 10px 10px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.kpi { background: var(--card); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); }
+.kpi .kv { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .kl { font-size: .72rem; color: var(--muted); }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; }
+.dcard { background: var(--card); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); min-width: 0; }

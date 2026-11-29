@@ -16,6 +16,8 @@ import { baseModel } from './daxgrade.js';
 import { displayVal } from './dax.js';
 import * as M from './mlang.js';
 import * as AI from './ai.js';
+import { PROJECTS, stepEx, projectOfStep } from './projects-core.js';
+import { renderProjects, renderProject, projectStatus } from './projects-ui.js';
 import { esc, md, toast } from './util.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -33,7 +35,7 @@ const allExercises = () => {
   for (const ex of getState().aiEx) out.push(ex);
   return out;
 };
-const findEx = id => allExercises().find(e => e.id === id);
+const findEx = id => { const pj = projectOfStep(id); if (pj) return stepEx(pj, pj.steps.findIndex(s => s.id === id)); return allExercises().find(e => e.id === id); };
 const findLesson = id => { for (const t of TRACK_IDS) { const l = TRACKS[t].lessons.find(x => x.id === id); if (l) return { ...l, track: t }; } return null; };
 const trackOf = id => TRACK_IDS.find(t => id.startsWith(t === 'apps' ? 'ap' : t)) || 'pq';
 
@@ -61,10 +63,11 @@ function route() {
   current = null;
   const hash = location.hash || '#/home';
   const [, name, arg] = hash.match(/^#\/(\w+)\/?(.*)$/) || [, 'home', ''];
-  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', ex: 'courses', ref: 'courses', pc: 'courses', review: 'courses', play: 'play', ai: 'ai', settings: 'settings' };
+  const tabOf = { home: 'home', courses: 'courses', track: 'courses', lesson: 'courses', ex: 'courses', ref: 'courses', pc: 'courses', review: 'courses', play: 'play', ai: 'ai', settings: 'settings', proj: 'proj' };
+  if (name === 'ex' && arg.startsWith('pj-')) tabOf.ex = 'proj';
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.route === tabOf[name]));
   window.scrollTo(0, 0);
-  const views = { home, courses, track, lesson, ex: exercise, play, ref, pc, ai, review, settings };
+  const views = { home, courses, track, lesson, ex: exercise, play, ref, pc, ai, review, settings, proj: a => a ? renderProject(view, a, { renderQuiz }) : renderProjects(view) };
   (views[name] || home)(decodeURIComponent(arg));
 }
 window.addEventListener('hashchange', route);
@@ -118,6 +121,8 @@ function home() {
           <div class="grow"><div><span class="tbadge">${T.icon} ${T.short}</span> <span class="small muted">レッスン ${p.lessonsDone}/${p.lessons}・演習 ${p.exDone}/${p.exTotal}</span></div>
           <div style="margin-top:2px"><b>次：</b>${esc(p.next.title)}</div><div class="small muted">${esc(p.next.goal)}</div></div></div>
       </a>`; }).join('')}
+    <a class="card pj-hero" href="#/proj"><div class="row-between"><b>🏢 実務プロジェクト</b><span class="small">🏆 ${PROJECTS.filter(p => projectStatus(p).complete).length}/${PROJECTS.length}</span></div>
+      <div class="small muted" style="margin-top:2px">依頼メールから「レポートの自動化」「ダッシュボードの公開」「業務アプリの作成」まで、実務の流れを通して体験</div></a>
     ${wrong ? `<a class="card" href="#/review" style="border-left:4px solid var(--ng)"><b>🔁 クイズの復習</b>：間違えた問題が ${wrong} 問あります</a>` : ''}
     ${aiUsageCard()}
     <div class="grid2">
@@ -228,12 +233,14 @@ function exercise(id) {
   const ex = findEx(id); if (!ex) return home();
   const t = ex.track; const T = TRACKS[t]; const st = getState();
   const l = ex.lesson ? findLesson(ex.lesson) : null;
-  const siblings = l ? l.ex : st.aiEx.filter(e => e.track === t);
+  const pj = ex.project ? PROJECTS.find(p => p.id === ex.project) : null;
+  const siblings = pj ? pj.steps : l ? l.ex : st.aiEx.filter(e => e.track === t);
   const next = siblings[siblings.indexOf(siblings.find(e => e.id === id)) + 1];
   let attempts = 0;
   view.innerHTML = `<div class="track-${t}">
-    <div class="row-between" style="margin-bottom:6px"><a href="${l ? `#/lesson/${l.id}` : `#/track/${t}`}" class="small">← ${l ? esc(l.title) : T.short}</a><span class="tbadge">${T.icon} ${ex.ai ? 'AI 演習' : '演習'}</span></div>
+    <div class="row-between" style="margin-bottom:6px"><a href="${pj ? `#/proj/${pj.id}` : l ? `#/lesson/${l.id}` : `#/track/${t}`}" class="small">← ${pj ? esc(pj.title) : l ? esc(l.title) : T.short}</a><span class="tbadge">${T.icon} ${pj ? `実務 STEP ${ex.step + 1}/${pj.steps.length}` : ex.ai ? 'AI 演習' : '演習'}</span></div>
     <h1>${esc(ex.title)} ${st.ex[id]?.passed ? '<span class="pill done">✓ 合格済み</span>' : ''}</h1>
+    ${pj && ex.step > 0 ? `<p class="tiny muted" style="margin-top:-4px">🔗 STEP ${ex.step} までの作業が終わった状態から始まります。</p>` : ''}
     <div class="prompt">${esc(ex.prompt)}</div>
     ${l || EXPLAIN[ex.lesson]?.steps?.[id] ? `<div class="row" style="margin-top:6px">${l ? `<a class="small" href="#/lesson/${l.id}">📖 解説を読み直す（${esc(l.title)}）</a>` : ''}</div>` : ''}
     ${EXPLAIN[ex.lesson]?.steps?.[id] ? `<details class="think"><summary>🧭 考え方（手順）を見る <span class="tiny muted">— 何をどの順にするか</span></summary><div class="lesson">${md(EXPLAIN[ex.lesson].steps[id])}</div></details>` : ''}
@@ -246,12 +253,14 @@ function exercise(id) {
       <button class="btn sm" data-a="hint">💡 ヒント</button><button class="btn sm" data-a="answer">模範解答</button><button class="btn sm" data-a="reset">リセット</button></div></div>
     <div class="resbox"></div>
     <div class="aibox"></div>
-    ${next ? `<div class="btn-row"><a class="btn" href="#/ex/${next.id}">次の演習 →</a></div>` : l ? `<div class="btn-row"><a class="btn" href="#/lesson/${l.id}">レッスンに戻る</a></div>` : ''}
+    ${pj ? `<div class="btn-row">${next ? `<a class="btn" href="#/ex/${next.id}">次のステップ →</a>` : ''}<a class="btn" href="#/proj/${pj.id}">${next ? 'プロジェクトに戻る' : '🏁 完成品を見る →'}</a></div>` : next ? `<div class="btn-row"><a class="btn" href="#/ex/${next.id}">次の演習 →</a></div>` : l ? `<div class="btn-row"><a class="btn" href="#/lesson/${l.id}">レッスンに戻る</a></div>` : ''}
   </div>`;
   const work = $('.work');
   const saveDraft = v => { st.drafts[id] = v; save(); };
   let ws;
-  if (t === 'pq') ws = renderPQ(work, ex, { saved: st.drafts[id], onChange: saveDraft });
+  // 実務プロジェクトのパワークエリは、前のステップで作ったクエリ（なければ模範解答）から始める
+  const pqStart = () => { if (st.drafts[id]) return st.drafts[id]; if (!ex.startCode) return undefined; const prev = pj.steps[ex.step - 1].id; const c = st.ex[prev]?.code; try { return { steps: M.splitSteps(c || ex.startCode).steps }; } catch { return { steps: M.splitSteps(ex.startCode).steps }; } };
+  if (t === 'pq') ws = renderPQ(work, ex, { saved: pj ? pqStart() : st.drafts[id], onChange: saveDraft });
   else if (t === 'bi') ws = renderDAX(work, ex, { saved: st.drafts[id], onChange: saveDraft });
   else ws = renderFx(work, ex, { saved: st.drafts[id], onChange: saveDraft });
   const res = $('.resbox');
@@ -267,6 +276,7 @@ function exercise(id) {
       st.ex[id] = { passed: true, code: ws.code(), ts: Date.now() }; save(); logActivity('ex', id);
       res.innerHTML = `<div class="result ok">🎉 正解です！${r.note || ''}${t === 'apps' && r.n > 1 ? `（${r.n} 通りの入力すべてで一致）` : ''}</div>${ex.explain ? `<div class="card lesson" style="margin-top:8px"><h3>解説</h3>${md(ex.explain)}</div>` : ''}`;
       if (first) toast('合格！');
+      if (pj) res.insertAdjacentHTML('beforeend', next ? `<div class="btn-row"><a class="btn primary" href="#/ex/${next.id}">STEP ${ex.step + 2}「${esc(next.title)}」へ →</a></div>` : `<div class="result ok" style="margin-top:8px">🎉 すべてのステップが完成しました！</div><div class="btn-row"><a class="btn primary" href="#/proj/${pj.id}">🏁 完成品を見て、公開の準備へ →</a></div>`);
       if (AI.hasKey()) tutorBox('review');
     } else {
       res.innerHTML = `<div class="result ng">${r.isError ? '⚠ エラー' : '✗ まだ違います'}${r.test ? `（テスト「${esc(r.test)}」）` : ''}：${esc(r.msg)}</div>${t === 'pq' && r.want ? `<details class="card" style="margin-top:8px"><summary class="small"><b>期待される結果を見る</b></summary><div style="margin-top:6px">${gridHTML(r.want, { clickable: false, maxRows: 30 })}</div></details>` : ''}${attempts >= 3 ? '<p class="small muted">行き詰まったら「ヒント」や AI 先生、「模範解答」を使いましょう。</p>' : ''}`;

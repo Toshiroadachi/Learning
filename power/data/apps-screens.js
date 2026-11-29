@@ -31,6 +31,25 @@ const PRODUCTS = [
   { ID: 8, 商品名: 'マグカップ', カテゴリ: '雑貨', 単価: 1200, 在庫: 6 },
 ];
 
+const LOANS = [
+  { ID: 1, 備品: 'ノートPC（1号機）', 借りた人: '田中 誠', 貸出日: '2026-06-01', 返却予定日: '2026-06-08', 状態: '貸出中' },
+  { ID: 2, 備品: 'プロジェクター', 借りた人: '伊藤 恵', 貸出日: '2026-06-10', 返却予定日: '2026-06-17', 状態: '貸出中' },
+  { ID: 3, 備品: 'デジタルカメラ', 借りた人: '小林 翔', 貸出日: '2026-06-02', 返却予定日: '2026-06-05', 状態: '返却済み' },
+  { ID: 4, 備品: 'モバイルWi-Fi', 借りた人: '吉田 彩', 貸出日: '2026-06-05', 返却予定日: '2026-06-12', 状態: '貸出中' },
+  { ID: 5, 備品: 'ノートPC（2号機）', 借りた人: '山本 健', 貸出日: '2026-06-12', 返却予定日: '2026-06-19', 状態: '貸出中' },
+  { ID: 6, 備品: '延長コード', 借りた人: '田中 誠', 貸出日: '2026-06-03', 返却予定日: '2026-06-04', 状態: '返却済み' },
+  { ID: 7, 備品: 'ホワイトボード（移動式）', 借りた人: '伊藤 恵', 貸出日: '2026-06-14', 返却予定日: '2026-06-15', 状態: '貸出中' },
+];
+const BOOKINGS = [
+  { ID: 1, 会議室: 'A会議室', 日付: '2026-06-15', 開始: 9, 終了: 10, 予約者: '田中 誠', 用件: '朝会' },
+  { ID: 2, 会議室: 'A会議室', 日付: '2026-06-15', 開始: 13, 終了: 15, 予約者: '吉田 彩', 用件: '設計レビュー' },
+  { ID: 3, 会議室: 'B会議室', 日付: '2026-06-15', 開始: 10, 終了: 12, 予約者: '伊藤 恵', 用件: '商談準備' },
+  { ID: 4, 会議室: 'A会議室', 日付: '2026-06-16', 開始: 9, 終了: 11, 予約者: '小林 翔', 用件: '研修' },
+  { ID: 5, 会議室: '応接室', 日付: '2026-06-15', 開始: 15, 終了: 16, 予約者: '田中 誠', 用件: '来客（青葉商事）' },
+  { ID: 6, 会議室: 'A会議室', 日付: '2026-06-15', 開始: 10, 終了: 11, 予約者: '山本 健', 用件: '1on1' },
+];
+const HOURS = n => '[' + Array.from({ length: 10 }, (_, i) => `"${i + n}"`).join(', ') + ']';
+
 export const APPS = {
   expense: {
     title: '経費申請アプリ',
@@ -91,6 +110,57 @@ export const APPS = {
           { type: 'Label', name: 'lblカート商品', props: { Text: 'ThisItem.商品名 & " × " & ThisItem.数量' } },
         ] },
         { type: 'Button', name: 'btnクリア', props: { Text: '"カートを空にする"', OnSelect: '' } },
+      ] },
+    ],
+  },
+  rental: {
+    title: '備品貸出管理アプリ',
+    sourceInfo: { 貸出: 'SharePoint リスト' },
+    data: { 貸出: LOANS },
+    delegable: ['貸出'],
+    screens: [
+      { name: '一覧画面', controls: [
+        { type: 'Label', name: 'lblタイトル', props: { Text: '"備品貸出管理"', Size: '18', FontWeight: 'FontWeight.Bold' } },
+        { type: 'TextInput', name: 'txt検索', props: { Default: '""', HintText: '"備品名・氏名で検索"' } },
+        { type: 'Toggle', name: 'tgl貸出中', props: { Default: 'false', Text: '"貸出中のみ表示"' } },
+        { type: 'Label', name: 'lbl件数', props: { Text: '""', Color: 'Color.Gray' } },
+        { type: 'Gallery', name: 'galLoans', props: { Items: '貸出' }, template: [
+          { type: 'Label', name: 'lbl備品', props: { Text: 'ThisItem.備品', FontWeight: 'FontWeight.Bold' } },
+          { type: 'Label', name: 'lbl借用者', props: { Text: 'ThisItem.借りた人 & " / 返却予定 " & Text(ThisItem.返却予定日, "yyyy/mm/dd")' } },
+          { type: 'Label', name: 'lbl状態', props: { Text: 'ThisItem.状態' } },
+        ] },
+        { type: 'Button', name: 'btn返却', props: { Text: '"選んだ備品を返却する"', OnSelect: '' } },
+        { type: 'Button', name: 'btn新規', props: { Text: '"＋ 新しく貸し出す"', OnSelect: 'Navigate(登録画面)' } },
+      ] },
+      { name: '登録画面', controls: [
+        { type: 'Label', name: 'lbl登録見出し', props: { Text: '"貸し出しの登録"', Size: '18', FontWeight: 'FontWeight.Bold' } },
+        { type: 'TextInput', name: 'txt備品', props: { Default: '""', HintText: '"備品名"' } },
+        { type: 'TextInput', name: 'txt氏名', props: { Default: '""', HintText: '"借りる人の氏名"' } },
+        { type: 'Dropdown', name: 'drp日数', props: { Items: '["3", "7", "14"]' } },
+        { type: 'Button', name: 'btn登録', props: { Text: '"貸し出す"', OnSelect: '' } },
+        { type: 'Button', name: 'btn戻る', props: { Text: '"＜ 戻る"', OnSelect: 'Back()' } },
+      ] },
+    ],
+  },
+  room: {
+    title: '会議室予約アプリ',
+    sourceInfo: { 予約: 'SharePoint リスト' },
+    data: { 予約: BOOKINGS },
+    delegable: ['予約'],
+    screens: [
+      { name: '予約画面', controls: [
+        { type: 'Label', name: 'lbl見出し', props: { Text: '"会議室予約（今日）"', Size: '18', FontWeight: 'FontWeight.Bold' } },
+        { type: 'Dropdown', name: 'drp会議室', props: { Items: '["A会議室", "B会議室", "応接室"]' } },
+        { type: 'Gallery', name: 'galDay', props: { Items: '予約' }, template: [
+          { type: 'Label', name: 'lbl時間', props: { Text: 'ThisItem.開始', FontWeight: 'FontWeight.Bold' } },
+          { type: 'Label', name: 'lbl予約者', props: { Text: 'ThisItem.予約者 & "（" & ThisItem.用件 & "）"' } },
+        ] },
+        { type: 'Label', name: 'lbl新規', props: { Text: '"▼ 新しい予約（開始・終了の時刻）"', FontWeight: 'FontWeight.Bold' } },
+        { type: 'Dropdown', name: 'drp開始', props: { Items: HOURS(9) } },
+        { type: 'Dropdown', name: 'drp終了', props: { Items: HOURS(10) } },
+        { type: 'TextInput', name: 'txt用件', props: { Default: '""', HintText: '"用件"' } },
+        { type: 'Label', name: 'lbl判定', props: { Text: '""' } },
+        { type: 'Button', name: 'btn予約', props: { Text: '"予約する"', OnSelect: '' } },
       ] },
     ],
   },
