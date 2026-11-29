@@ -286,6 +286,30 @@ def run(code, inputs, seed):
     status, out, err, g = _run_user(code, list(inputs), seed)
     return {'status': status, 'out': out, 'err': err, 'turtle': _turtle_log(), 'images': list(_images)}
 
+import unicodedata as _ud, re as _re, ast as _ast
+def _norm(s):
+    s = _ud.normalize('NFKC', str(s))
+    s = s.replace('\u3000', ' ').replace('。', '').replace('、', ',')
+    return _re.sub(r'\s+', '', s)
+
+class _NormStr(_ast.NodeTransformer):
+    def visit_Constant(self, n):
+        if isinstance(n.value, str):
+            return _ast.copy_location(_ast.Constant(_norm(n.value)), n)
+        return n
+
+def _lenient_check(check, g, out):
+    try:
+        tree = _NormStr().visit(_ast.parse(check))
+        _ast.fix_missing_locations(tree)
+        g2 = dict(g)
+        g2['__out__'] = _norm(out)
+        g2['__lines__'] = [x for x in (_norm(l) for l in out.strip().split('\n')) if x]
+        exec(compile(tree, '<check>', 'exec'), g2)
+        return True
+    except BaseException:
+        return False
+
 def run_tests(code, tests, seed):
     results = []
     for t in tests:
@@ -308,6 +332,11 @@ def run_tests(code, tests, seed):
                 r['pass'] = True
             except AssertionError as e:
                 r['msg'] = str(e) or 'テストに失敗しました'
+                # 表記ゆれ（空白の有無・全角/半角）だけの違いなら正解にする
+                if not t.get('strict') and _lenient_check(t['check'], g, out):
+                    r['pass'] = True
+                    r['lenient'] = True
+                    r['msg'] = ''
             except BaseException as e:
                 r['msg'] = _fmt_exc(e)
             finally:

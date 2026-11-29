@@ -339,3 +339,7 @@ details.think summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
 details.think .lesson { margin-top: 6px; font-size: .9rem; }
 .panel .q code { font-size: .85em; }
 .panel .q pre.code { margin: 6px 0; }
+.lvtag { display: inline-block; font-size: .68rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; vertical-align: middle; margin-right: 4px; }
+.lvtag.easy { background: var(--ok-bg); color: var(--ok); }
+.lvtag.hard { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.ex-card.easy { border-left-color: var(--ok); }

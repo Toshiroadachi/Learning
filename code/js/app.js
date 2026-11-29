@@ -13,6 +13,7 @@ import { DAYS_1 } from '../data/py-days-1.js';
 import { DAYS_2 } from '../data/py-days-2.js';
 import { ROADMAP } from '../data/py-roadmap.js';
 import { EXPLAIN } from '../data/py-explain.js';
+import { EASY } from '../data/py-easy.js';
 import { createEditor, runPython, runTests, renderOutput, errorHint, warmup, onPyStatus } from './py.js';
 import * as AI from './ai.js';
 import { renderLive } from './live.js';
@@ -27,7 +28,15 @@ export const SCENARIOS = [...CLAUDE_APP_SCENARIOS, ...CODEX_APP_SCENARIOS, ...AD
 const SURFACE = { 'claude-desktop': 'デスクトップアプリ', 'claude-mobile': 'スマホアプリ', 'codex-vscode': 'VS Code', 'codex-app': 'Codex アプリ', '': 'ターミナル' };
 const groupOf = s => s.adv ? 'adv' : s.ui ? s.tool : 'cli';
 const toolName = s => s.tool === 'claude' ? 'Claude Code' : 'Codex';
-const DAYS = [...DAYS_0, ...DAYS_1, ...DAYS_2];
+// 各日の演習の前に「ウォームアップ」（やさしい問題）を入れる。元の演習は「チャレンジ」
+const DAYS = [...DAYS_0, ...DAYS_1, ...DAYS_2].map(d => ({ ...d, exercises: [...(EASY[d.day] || []), ...d.exercises] }));
+// 修了条件：ウォームアップは全部、チャレンジは1問以上（ウォームアップがない日は全部）
+function dayCleared(info) {
+  const ok = ex => getState().exercises[ex.id]?.passed;
+  const easy = info.exercises.filter(e => e.easy), hard = info.exercises.filter(e => !e.easy);
+  if (!easy.length) return info.exercises.every(ok);
+  return easy.every(ok) && (!hard.length || hard.some(ok));
+}
 
 // ---------- ルーター ----------
 let current = null;
@@ -401,7 +410,7 @@ function day(arg) {
     };
     return;
   }
-  const allPassed = () => info.exercises.every(ex => getState().exercises[ex.id]?.passed);
+  const allPassed = () => dayCleared(info);
   const X = explainFor(n, info);
   view.innerHTML = `${nav}
     <div class="card">
@@ -436,7 +445,7 @@ function day(arg) {
     if (ok && !st.days[n]?.done) { st.days[n] = { done: true, ts: Date.now() }; save(); logActivity('day', n); toast(`🎉 Day ${n} 修了！`); }
     $('#daydone').innerHTML = (ok || st.days[n]?.done)
       ? `<div>🎉 <b>Day ${n} 修了！</b></div><div class="btn-row" style="justify-content:center">${n < 100 ? `<a class="btn primary" href="#/day/${n + 1}">Day ${n + 1} へ ▶</a>` : ''}</div>`
-      : `<div class="small muted">すべての演習のテストに合格すると Day ${n} 修了です</div><button class="btn sm" id="markdone" style="margin-top:6px">演習なしで修了にする</button>`;
+      : `<div class="small muted">${info.exercises.some(e => e.easy) ? `ウォームアップを全部と、チャレンジを1問以上合格すると Day ${n} 修了です` : `すべての演習のテストに合格すると Day ${n} 修了です`}</div><button class="btn sm" id="markdone" style="margin-top:6px">演習なしで修了にする</button>`;
     const m = $('#markdone');
     if (m) m.onclick = () => { st.days[n] = { done: true, ts: Date.now() }; save(); logActivity('day', n); updateDone(); };
   };
@@ -500,7 +509,7 @@ function exerciseCard(box, ex, idx, info, onPass, steps) {
   const passed = () => getState().exercises[ex.id]?.passed;
   box.className = 'card ex-card' + (passed() ? ' passed' : '');
   box.innerHTML = `
-    <div class="row-between"><h2 style="margin:0">演習 ${idx + 1}：${esc(ex.title)}</h2>${passed() ? '<span class="pill done">✓ 合格</span>' : ''}</div>
+    <div class="row-between"><h2 style="margin:0"><span class="lvtag ${ex.easy ? 'easy' : 'hard'}">${ex.easy ? 'ウォームアップ' : 'チャレンジ'}</span> 演習 ${idx + 1}：${esc(ex.title)}</h2>${passed() ? '<span class="pill done">✓ 合格</span>' : ''}</div>
     ${ex.verified === false ? '<p class="tiny warn">⚠ AI が作った演習のうち、模範解答でテストが通らなかったものです。テストの判定が不正確な可能性があります。</p>' : ''}
     <div class="lesson">${md(ex.prompt)}</div>
     ${steps ? `<details class="think"><summary>🧭 考え方（手順）を見る <span class="tiny muted">— 何をどの順に書くか</span></summary><div class="lesson">${md(steps)}</div></details>` : ''}
@@ -560,7 +569,7 @@ function exerciseCard(box, ex, idx, info, onPass, steps) {
       save();
       if (first) logActivity('exercise', ex.id);
       box.classList.add('passed');
-      tr.insertAdjacentHTML('afterbegin', '<div class="result ok"><b>🎉 合格！</b> すべてのテストに通りました。</div>');
+      tr.insertAdjacentHTML('afterbegin', `<div class="result ok"><b>🎉 合格！</b> すべてのテストに通りました。${res.tests.some(t => t.lenient) ? '<div class="small">（空白の有無や全角・半角など、表示の細かい違いは正解として扱いました。プログラムとして問題ありません）</div>' : ''}</div>`);
       onPass();
     }
     aiButtons(all);
