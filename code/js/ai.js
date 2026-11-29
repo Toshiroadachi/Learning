@@ -185,7 +185,7 @@ const CHECK_SCHEMA = arr(obj({ q: str, choices: arr(str), answer: { type: 'integ
 const DAY_SCHEMA = obj({
   title: str, goal: str, image: str, lesson: str, pitfalls: str, check: CHECK_SCHEMA,
   exercises: arr(obj({
-    title: str, prompt: str, steps: str, starter: str, solution: str, hint: str,
+    title: str, easy: { type: 'boolean' }, prompt: str, steps: str, starter: str, solution: str, hint: str,
     tests: arr(obj({ name: str, inputs: arr(str), check: str })),
   })),
 });
@@ -207,9 +207,13 @@ const DAY_SYSTEM = `あなたは「100日で学ぶ Python」コースの教材�
   - 演習で使う書き方は、必ずこの解説の中で一度は例を見せる。
 - pitfalls: つまずきやすい点・よくあるエラーを4〜6個の箇条書きで（エラー名・原因・直し方）。
 - check: 理解度チェックの4択問題を3個。choices は4つ、answer は正解の選択肢の番号（0始まり）、exp は正解の理由。コードの実行結果を問う問題を1つ以上含める。
-- exercises: 2〜3個。starter は書き始めのコード、solution は模範解答（starter を完成させたもの）。
+- exercises: 4〜5個。やさしい順に並べる。starter は書き始めのコード、solution は模範解答（starter を完成させたもの）。
+  - 最初の2〜3個は easy=true の「ウォームアップ」: 新しい書き方を1つだけ使う、ごく小さな問題。starter はほぼ完成したコードにして、考えるところだけを ___ （アンダースコア3つ）にした穴埋め式にする（1〜2か所）。
+  - 残りの1〜2個は easy=false の「チャレンジ」: ウォームアップの書き方を組み合わせる問題。ただし初心者向けに、10〜20行程度で解ける難しさにする。
+  - prompt には、表示する文字を「この通りに」ではなく例として示し、何を出力すればよいかがはっきり分かるように書く。
   - steps: 答えのコードは書かずに、考え方の手順を 3〜5 個の番号付きリストで（何をどの順に書くか）。
 - tests: 各演習 1〜4個。check は Python コード。assert 文に日本語の失敗メッセージを付ける。変数 __out__（標準出力全体の文字列）、__lines__（出力の行リスト）、__code_src__（受講者のコード）と、受講者コードで定義した関数・変数が使える。inputs は input() に順に与える文字列。プログラムが input() を呼ぶなら、どのテストにも十分な inputs を与えること（関数だけを確かめるテストでも、トップレベルのコードが input を呼ぶならその分が必要）。
+- テストは「プログラムとして正しいか」を確かめるものにする。表示の細かい書き方（空白の数、句読点、全角・半角）や、模範解答と同じ書き方かどうかに依存しない（採点側でも空白などの違いは許容している）。数値や大事な単語が出力に含まれるか、関数の戻り値が正しいかを確かめる。
 - テストは solution で必ず通り、starter では失敗するように。乱数を使う場合は結果に依存しない検証にする（random.seed(1) は実行前に設定済み）。`;
 
 export async function generateDay(info, prevTitles) {
