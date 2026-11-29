@@ -622,20 +622,51 @@ function explBox(text, extra = '') {
 }
 
 function playBtn(id = 'play', label = '▶ 音声を再生') {
-  return ttsAvailable() ? `<button class="btn" id="${id}">${label}</button>` : `<div class="warn small">このブラウザは音声合成に対応していません。スクリプトを表示して練習してください。</div>`;
+  return ttsAvailable() ? `<button class="btn primary" id="${id}">${label}</button>` : `<div class="warn small">このブラウザは音声合成に対応していません。スクリプトを表示して練習してください。</div>`;
+}
+
+// 選択肢の読み上げ：「A」→ 少し間 → 英文 → 長めの間
+function choiceLines(options, order, gender) {
+  return order.flatMap((o, k) => [
+    { text: `${LETTERS[k]}.`, gender, pause: 700 },
+    { text: options[o], gender, pause: 1600 },
+  ]);
+}
+
+// 再生ボタン：自動再生しない（設定で「先読み◯秒後に自動再生」も可）
+function setupPlayer(card, play) {
+  const btn = card.querySelector('#play');
+  if (!btn) return;
+  let timer = null;
+  const start = () => {
+    clearInterval(timer); timer = null;
+    btn.textContent = '🔁 もう一度再生';
+    play();
+  };
+  btn.addEventListener('click', start);
+  const sec = +S().settings.listenAuto || 0;
+  if (sec > 0) {
+    let left = sec;
+    btn.textContent = `⏳ ${left}秒後に再生（今すぐ再生）`;
+    timer = setInterval(() => {
+      if (!document.body.contains(btn)) return clearInterval(timer);   // 画面を離れたら止める
+      left--;
+      if (left <= 0) start();
+      else btn.textContent = `⏳ ${left}秒後に再生（今すぐ再生）`;
+    }, 1000);
+  }
 }
 
 // Part 1
 function qPart1(card, u, [order]) {
   card.innerHTML = `
     <div class="scene"><div class="scene-emoji">${esc(u.scene.emoji)}</div><div class="scene-desc">📷 ${esc(u.scene.desc)}</div></div>
-    <p class="small muted">写真を最もよく描写している英文を選んでください（選択肢は音声のみ）。</p>
+    <p class="small muted">写真（場面）を確認してから「音声を再生」を押してください。最もよく描写している英文を選びます（選択肢は音声のみ）。</p>
     ${playBtn()}
     ${optionButtons(u.options, order, { hideText: true })}`;
-  const lines = order.map((o, k) => ({ text: `${LETTERS[k]}. ${u.options[o]}`, gender: u.id.charCodeAt(u.id.length - 1) % 2 ? 'M' : 'W' }));
+  const lines = choiceLines(u.options, order, u.id.charCodeAt(u.id.length - 1) % 2 ? 'M' : 'W');
   const play = () => speakSequence(lines, u.id.length, 900);
-  $('#play')?.addEventListener('click', play);
-  setTimeout(play, 300);
+  setupPlayer(card, play);
   grade(card, u.answer, (ok, ms, chosen) => {
     record(u, 0, ok, ms);
     card.insertAdjacentHTML('beforeend', explBox(u.expl));
@@ -647,16 +678,15 @@ function qPart1(card, u, [order]) {
 // Part 2
 function qPart2(card, u, [order]) {
   card.innerHTML = `
-    <p class="small muted">質問（発言）に対する最も適切な応答を選んでください。</p>
+    <p class="small muted">準備ができたら「音声を再生」を押してください。質問（発言）に対する最も適切な応答を選びます。</p>
     <div class="transcript hidden-block" id="qtext">Q: ${esc(u.q)}</div>
     ${playBtn()}
     ${optionButtons(u.options, order, { hideText: true })}`;
   const g1 = u.id.charCodeAt(u.id.length - 1) % 2 ? 'M' : 'W';
   const g2 = g1 === 'M' ? 'W' : 'M';
-  const lines = [{ text: u.q, gender: g1 }, ...order.map((o, k) => ({ text: `${LETTERS[k]}. ${u.options[o]}`, gender: g2 }))];
+  const lines = [{ text: u.q, gender: g1, pause: 1800 }, ...choiceLines(u.options, order, g2)];
   const play = () => speakSequence(lines, u.id.length, 800);
-  $('#play')?.addEventListener('click', play);
-  setTimeout(play, 300);
+  setupPlayer(card, play);
   grade(card, u.answer, (ok, ms, chosen) => {
     record(u, 0, ok, ms);
     $('#qtext').classList.remove('hidden-block');
@@ -698,15 +728,14 @@ function bindSet(card, u, onAll) {
 function qConversation(card, u, order) {
   const lines = scriptLines(u);
   card.innerHTML = `
-    <p class="small muted">${u.part === 3 ? '会話' : 'トーク'}を聞いて設問に答えてください。（本番同様、設問は先読みできます）</p>
+    <p class="small muted">設問${u.graphic ? 'と図表' : ''}を先読みしてから「音声を再生」を押してください。${u.part === 3 ? '会話' : 'トーク'}を聞いて答えます。</p>
     ${u.graphic ? `<pre class="graphic">${esc(u.graphic)}</pre>` : ''}
     ${playBtn()} <button class="btn sm" id="stopA">■ 停止</button>
     ${setQuestions(u, order)}
     <div id="after"></div>`;
   const play = () => speakSequence(lines, u.id.length, 350);
-  $('#play')?.addEventListener('click', play);
+  setupPlayer(card, play);
   $('#stopA').addEventListener('click', stopSpeech);
-  setTimeout(play, 300);
   bindSet(card, u, () => {
     $('#after').innerHTML = shadowingBlock(lines);
     bindShadowing(lines);
@@ -1125,6 +1154,9 @@ function renderSettings() {
       <div class="small muted" id="tgtNote"></div>
       <label>次の試験日<input type="date" id="exam" value="${esc(s.examDate)}"></label>
       <label>音声の速さ <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="${s.speechRate}"> <span id="rateV">${s.speechRate}x</span></label>
+      <label>リスニング音声の再生
+        <select id="listenAuto">${[[0, '手動（再生ボタンを押す）・推奨'], [5, '5秒後に自動再生'], [10, '10秒後に自動再生'], [20, '20秒後に自動再生'], [30, '30秒後に自動再生']]
+          .map(([v, l]) => `<option value="${v}" ${(+s.listenAuto || 0) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Part 5 の目標秒数/問<input type="number" id="p5t" min="5" max="60" value="${s.p5TimeLimit}"></label>
     </div>
     <p class="small muted">現在のスコアは、解答数が少ない間の予想スコアの初期値として使われます。解くほど実際の解答データが優先されます。</p>
@@ -1257,7 +1289,7 @@ function renderSettings() {
       targetL: (+$('#tgtL').value >= 5 && +$('#tgtR').value >= 5) ? Math.min(495, +$('#tgtL').value) : 0,
       targetR: (+$('#tgtL').value >= 5 && +$('#tgtR').value >= 5) ? Math.min(495, +$('#tgtR').value) : 0,
       aiAutoFill: $('#autoFill').checked, openaiPriceIn: $('#opIn').value, openaiPriceOut: $('#opOut').value, examDate: $('#exam').value,
-      speechRate: +$('#rate').value, p5TimeLimit: +$('#p5t').value || 20, apiKey: $('#key').value.trim(),
+      speechRate: +$('#rate').value, p5TimeLimit: +$('#p5t').value || 20, listenAuto: +$('#listenAuto').value, apiKey: $('#key').value.trim(),
       aiProvider: $('#prov').value, claudeModel: $('#claudeModel').value,
       openaiKey: $('#okey').value.trim(), openaiModel: ($('#omodel').value === '__custom' ? $('#omodelCustom').value.trim() : $('#omodel').value) || OPENAI_DEFAULT,
     });
