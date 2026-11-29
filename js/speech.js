@@ -27,9 +27,9 @@ function pickVoice(gender, accentIdx) {
   return pool.find(v => hint.test(v.name)) || pool[gender === 'W' ? 0 : pool.length - 1] || pool[0];
 }
 
-let cancelled = false;
+let seq = 0;   // 再生の世代番号（新しい再生や停止で古い再生を打ち切る）
 export function stop() {
-  cancelled = true;
+  seq++;
   if (ttsAvailable()) speechSynthesis.cancel();
 }
 
@@ -53,14 +53,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // 複数行を順に再生。lines: [{text, gender}]
 export async function speakSequence(lines, accentBase = 0, gap = 450) {
-  cancelled = false;
+  const my = ++seq;
   if (ttsAvailable()) speechSynthesis.cancel();
   const accentOf = {};
   let n = 0;
   for (const line of lines) {
-    if (cancelled) return;
+    if (my !== seq) return;
     if (!(line.gender in accentOf)) accentOf[line.gender] = accentBase + n++;
     await speak(line.text, { gender: line.gender, accent: accentOf[line.gender] });
-    await wait(gap);
+    if (my !== seq) return;
+    await wait(line.pause ?? gap);  // 行ごとに間の長さを指定可能
   }
 }

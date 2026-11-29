@@ -32,6 +32,7 @@ function fresh() {
       openaiPriceIn: '',   // 任意：OpenAI 単価（USD / 100万入力トークン）
       openaiPriceOut: '',  // 任意：OpenAI 単価（USD / 100万出力トークン）
       p5TimeLimit: 20,     // Part5 1問あたりの目標秒数
+      listenAuto: 0,       // リスニング音声の自動再生（0=手動、n=先読みn秒後に自動再生）
     },
     answers: [],           // {qid, part, tag, correct, ts, ms}
     srs: {},               // 間違えた問題: qid -> {box, due}
