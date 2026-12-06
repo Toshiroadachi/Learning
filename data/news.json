@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:56:37.382Z",
+ "updated": "2026-12-06T02:25:10.774Z",
  "sources": [
   "BBC News",
   "NPR",
@@ -8,6 +8,369 @@
   "CNBC"
  ],
  "items": [
+  {
+   "id": "1mkzjn",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "Grenade injures Lebanese security forces during Hezbollah protests",
+   "summary": "More than 80 Lebanese soldiers and security personnel have been injured in clashes in pro-Hezbollah protests.",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T02:19:56.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1tjxqmb",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
+   "summary": "Renewed clashes force families from their homes with many fleeing to neighbouring Burundi.",
+   "link": "https://www.aljazeera.com/news/2026/12/6/fears-of-another-rebel-takeover-in-drc-grow-as-fighting-nears-uvira?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T02:02:16.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "6snbyk",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "Why are Israeli quadcopters dropping cigarettes on Gaza?",
+   "summary": "Israeli quadcopters are dropping cigarettes, coffee and lighters over Gaza alongside leaflets.",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/why-are-israeli-quadcopters-dropping-cigarettes-on-gaza?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T02:00:38.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1eekwlw",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "France to slash Russian tourist visas by half in 2027",
+   "summary": "Russian diplomats will also have to obtain French approval to travel from France to other Schengen countries.",
+   "link": "https://www.aljazeera.com/news/2026/12/6/france-to-slash-russian-tourist-visas-by-half-in-2027?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T01:31:54.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1h1m8z1",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "New Yorkers march to honour Chinese chef killed in subway attack",
+   "summary": "The fatal beating of Jacky Liang Jiecai has prompted calls for justice and accountability in New York.",
+   "link": "https://www.aljazeera.com/news/2026/12/6/new-yorkers-march-to-honour-chinese-chef-killed-in-subway-attack?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T01:04:55.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "uc367l",
+   "source": "BBC News",
+   "category": "Technology",
+   "title": "Hits, misses and hidden gems - the games that made 2026",
+   "summary": "These are the games that caught our attention, and what they told us about the wider video game industry.",
+   "link": "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a84f/live/d9165b10-ee63-11f1-aca5-a54ec43fd11f.jpg",
+   "published": "2026-12-06T00:37:46.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "6i6ih3",
+   "source": "Al Jazeera",
+   "category": "World",
+   "title": "Cars swept away as floods devastate Portugal’s Azores",
+   "summary": "Floodwaters swept cars through the streets of Portugal’s Sao Miguel Island after torrential rain battered the Azores.",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/cars-swept-away-as-floods-devastate-portugals-azores?traffic_source=rss",
+   "thumb": "",
+   "published": "2026-12-06T00:21:19.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "p5w30d",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "British businessman released after 18 years’ imprisonment in Dubai",
+   "summary": "Ryan Cornelius, 72, freed after pressure from UK government and UN group over his ‘arbitrary’ detention A British businessman has been released from “arbitrary” imprisonment in Dubai after 18 years. Ryan Cornelius, 72, was detained in the United Arab Emirates in 2008 on suspicion of fraud. He was convicted in 2011 along with three others, including his business partner Charles Ridley, of defrauding Dubai Islamic Bank (DIB). Continue reading...",
+   "link": "https://www.theguardian.com/world/2026/dec/05/british-businessman-released-18-years-imprisonment-dubai-ryan-cornelius-uae-dib",
+   "thumb": "https://i.guim.co.uk/img/media/512d627ffbc9046abd6617876c332ffeaaec005e/87_252_1024_819/master/1024.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=865711da592237b254f7eea376933837",
+   "published": "2026-12-05T23:34:30.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "nnrwr7",
+   "source": "BBC News",
+   "category": "World",
+   "title": "Three foreigners among eight killed in militant attack on Pakistan mine",
+   "summary": "Dozens more were held hostage in the attack on the Reko Diq mining project in Balochistan.",
+   "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/76ff/live/e20020f0-f082-11f1-9b2c-21ae2dafa001.png",
+   "published": "2026-12-05T23:09:51.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1akxp1b",
+   "source": "NPR",
+   "category": "World",
+   "title": "Young Nigerians going off campus and getting online as social media industry booms",
+   "summary": "As Nigeria's creator economy booms, more young people are ditching college for social media fame and fortune, sparking a fierce debate over the future of education.",
+   "link": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
+   "thumb": "",
+   "published": "2026-12-05T22:48:43.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "t223fp",
+   "source": "BBC News",
+   "category": "World",
+   "title": "US military executes Fort Hood attacker by firing squad",
+   "summary": "The execution, the first carried out by the US military since 1961, had been the subject of a years-long legal battle.",
+   "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/02a6/live/12b78e20-f008-11f1-8975-399a36592ce4.jpg",
+   "published": "2026-12-05T21:48:29.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "q6k4v5",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+   "summary": "The U.S. Army executed Nidal Hasan by firing squad at 2 p.m. EST on Saturday at Fort Hood, Texas. The Supreme Court denied his bid to delay the execution.",
+   "link": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+   "thumb": "",
+   "published": "2026-12-05T21:33:46.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "10vw8q6",
+   "source": "BBC News",
+   "category": "Technology",
+   "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+   "summary": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
+   "link": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/645a/live/f52494d0-f0dd-11f1-9e7a-2f3e6e7f1688.jpg",
+   "published": "2026-12-05T20:56:26.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "n0h5x4",
+   "source": "BBC News",
+   "category": "World",
+   "title": "Luigi Mangione's lawyers ask for 25-year maximum prison sentence",
+   "summary": "Luigi Mangione, 28, pleaded guilty in August to federal charges for the 2024 murder of UnitedHealthcare CEO Brian Thompson.",
+   "link": "https://www.bbc.co.uk/news/articles/crgj3zn13qy1o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/16da/live/a6fc9070-f0db-11f1-9e7a-2f3e6e7f1688.jpg",
+   "published": "2026-12-05T20:46:13.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1xesb69",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+   "summary": "The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being used to ⁠attack ​the cryptography that protects the internet. The move comes after the companies in testing discovered weaknesses ⁠in the cryptography, the encoding that keeps data secure. Continue reading...",
+   "link": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+   "thumb": "https://i.guim.co.uk/img/media/835735b9461d2b7effcd304dc24b0fb9eb65d8ea/301_0_2501_2001/master/2501.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=86ddf7ebef75ef97f599beb2b73f8c7a",
+   "published": "2026-12-05T19:15:21.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1nxprm5",
+   "source": "BBC News",
+   "category": "World",
+   "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+   "summary": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
+   "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a48e/live/d8a47b20-f03f-11f1-a03b-e1b9e12fea38.jpg",
+   "published": "2026-12-05T19:04:15.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "12qfclk",
+   "source": "BBC News",
+   "category": "World",
+   "title": "Hezbollah says it is launching political movement to defend its existence",
+   "summary": "It comes after days of protests by Hezbollah supporters, marking a significant escalation of political tensions in Lebanon.",
+   "link": "https://www.bbc.co.uk/news/articles/cklyezl0e366o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/464a/live/ddbe78a0-f0cf-11f1-a094-5fdc692f3e33.jpg",
+   "published": "2026-12-05T18:55:01.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1kr4991",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "Fears of rural revolt as farmers paid to protect nature in England could see funding cut",
+   "summary": "Exclusive: Under proposed changes to SFI initiative, only farmers with ‘ambitious, joined-up plans’ would get payments Payments to farmers in England for restoring nature could be cut under plans to clamp down on pollution and destruction of habitat using regulation, the Guardian has learned. Sources within the Department for Environment, Food &amp; Rural Affairs (Defra) and Natural England said the Treasury had asked for a demonstration of value for money of the sustainable farming incentive (SFI) budget, which ran to £738m in 2025-26. Continue reading...",
+   "link": "https://www.theguardian.com/environment/2026/dec/05/farmers-england-nature-environment-conservation-funding",
+   "thumb": "https://i.guim.co.uk/img/media/26df08831dbf2cde8f2402d7ba058ef6033a2fdc/426_0_4560_3648/master/4560.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=1f7bdb0698ee2435121ba9d1a343cd95",
+   "published": "2026-12-05T17:00:31.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "d2lxey",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
+   "summary": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it.",
+   "link": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+   "thumb": "",
+   "published": "2026-12-05T16:58:33.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1e0uug9",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "Iran may reopen strait of Hormuz if US accepts its nuclear rights, says UN secretary general",
+   "summary": "António Guterres points to Tehran’s status under NPT treaty as he calls for his successor to defend UN charter The Iran-US conflict can be settled if Iran reopens the strait of Hormuz in return for the US accepting that Iran can enrich uranium domestically, António Guterres, the outgoing UN secretary general has said. It is rare for international diplomats to assert that Iran, as a signatory to the nuclear non-proliferation treaty (NPT), retains a right to enrich uranium, as long as it is not enriched beyond 3.75% and is subject to UN inspection. Continue reading...",
+   "link": "https://www.theguardian.com/world/2026/dec/05/iran-reopen-strait-of-hormuz-us-accepts-nuclear-rights-says-un-secretary-general",
+   "thumb": "https://i.guim.co.uk/img/media/cf0defc6e3597ab73c9962a23f2e951709ff625b/729_0_5000_4000/master/5000.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=93b8afa66f79792dada08001d5d847a1",
+   "published": "2026-12-05T16:23:16.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "vw07no",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+   "summary": "Bitcoin appears to be facing an existential crisis from the threat of artificial intelligence cracking its encryption and it's not letting up over the weekend.",
+   "link": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+   "thumb": "",
+   "published": "2026-12-05T15:23:35.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1axf5ms",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "Trump names Michael Waltz as White House press secretary",
+   "summary": "Michael Waltz, the current U.S. Ambassador to the U.N., was named by President Donald Trump as the next White House press secretary.",
+   "link": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+   "thumb": "",
+   "published": "2026-12-05T15:01:02.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "ddtuq8",
+   "source": "NPR",
+   "category": "Business",
+   "title": "How Warren Buffett's fortune quietly fueled global family planning efforts",
+   "summary": "Warren Buffett, who died this week at 96, pledged nearly all his wealth to family foundations. One has quietly become a major backer of global family planning.",
+   "link": "https://www.npr.org/2026/12/05/nx-s1-6062432/how-warren-buffetts-fortune-quietly-fueled-global-family-planning-efforts",
+   "thumb": "",
+   "published": "2026-12-05T12:39:55.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "il590r",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "‘I used to put my kids in the car’: the problems faced by female delivery drivers",
+   "summary": "Childcare and access to toilets are among the issues cited by women working in the sector in the UK “Please can I use your toilet?” Catherine Meechan asks a member of staff at a restaurant where she was collecting a bag of food. “No,” is the sharp answer. “I could understand it if the place had been full of customers, or if there was a whole queue of delivery drivers waiting to use the toilet,” she says. “But it was completely empty.” Continue reading...",
+   "link": "https://www.theguardian.com/business/2026/dec/05/problems-faced-female-delivery-drivers-uk",
+   "thumb": "https://i.guim.co.uk/img/media/948cdbd5b85f054770a9b790fc0c680141a279e5/720_0_7200_5760/master/7200.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8b666e8ac12a552a389e41d42b3782d2",
+   "published": "2026-12-05T12:00:26.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "5pxb2a",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
+   "summary": "Nvidia's Jensen Huang has been a champion of open-source AI. His scandal has the community concerned about the technology's future.",
+   "link": "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html",
+   "thumb": "",
+   "published": "2026-12-05T12:00:01.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1a4d8rc",
+   "source": "NPR",
+   "category": "World",
+   "title": "A Zimbabwean writer won a prestigious literary award, then came the AI allegations",
+   "summary": "The case of a Zimbabwean writer cleared of AI-writing allegations has raised questions about racial bias, the reliability of AI detectors — and who gets to define human writing.",
+   "link": "https://www.npr.org/2026/12/05/nx-s1-6059422/zimbabwe-writer-literary-awards-ai-allegations-caine-atlantic",
+   "thumb": "",
+   "published": "2026-12-05T12:00:00.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "oig8g2",
+   "source": "BBC News",
+   "category": "Technology",
+   "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
+   "summary": "Billionaire Jaan Tallinn tells the BBC if governments do not act on Artifical Intelligence he expects \"human extinction in the next few years\".",
+   "link": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/caf5/live/0e9cdfb0-f05e-11f1-99a1-253766e7ad8b.jpg",
+   "published": "2026-12-05T10:59:40.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1b00rkt",
+   "source": "NPR",
+   "category": "World",
+   "title": "Pakistani official says 5 killed in Balochistan mine camp attack and many held hostage",
+   "summary": "Gunmen have attacked a mining camp in Balochistan, Pakistan, killing four civilians and a security force member. A top official said Saturday that about two dozen people, including foreign nationals, are still held hostage.",
+   "link": "https://www.npr.org/2026/12/05/g-s1-157664/pakistani-official-says-5-killed-in-balochistan-mine-camp-attack-and-many-held-hostage",
+   "thumb": "",
+   "published": "2026-12-05T10:43:08.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1xgjru7",
+   "source": "BBC News",
+   "category": "World",
+   "title": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
+   "summary": "Waltz is set to take over in January, after the role was left vacant following Katie Zacharia's five-day tenure in October.",
+   "link": "https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/220a/live/92bcbd50-f087-11f1-ba96-a9afcfe9c466.jpg",
+   "published": "2026-12-05T10:04:08.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1r6br38",
+   "source": "The Guardian",
+   "category": "Business",
+   "title": "UK inheritance tax changes fuel boom in family holidays and pensions for grandchildren",
+   "summary": "From April pension savings will be within the scope of IHT – and the effective tax rate could be as high as 69% From splashing out on family holidays to paying into pensions for grandchildren, well-off older people are accelerating their spending and gift-giving to avoid being “hammered” with tax from next spring. It is four months until major changes to inheritance tax come in, and financial advisers and wealth planners are being kept busy helping people take action now so they are not hit with a big bill later. Continue reading...",
+   "link": "https://www.theguardian.com/money/2026/dec/05/inheritance-tax-changes-fuel-boom-in-family-holidays-and-pensions-for-grandchildren",
+   "thumb": "https://i.guim.co.uk/img/media/f37f2d4776e0f6502d16753853bd8798cd47853a/557_76_6728_5383/master/6728.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=166a300637127ee35a1973a244cfcd4e",
+   "published": "2026-12-05T10:00:24.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "vua5dz",
+   "source": "BBC News",
+   "category": "Technology",
+   "title": "Anthropic investor warns of 'human extinction' threat from AI",
+   "summary": "Billionaire Skype co-founder and Anthropic investor Jaan Tallinn told the BBC that governments are not braced for the true impact of AI and they must take steps to regulate it.",
+   "link": "https://www.bbc.co.uk/news/videos/cw20x41m4n82o?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/83f0/live/aee783f0-f089-11f1-99b6-a35a62fa4264.jpg",
+   "published": "2026-12-05T09:14:54.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "1lyem2u",
+   "source": "BBC News",
+   "category": "Technology",
+   "title": "Meet the face behind a viral AI chatbot",
+   "summary": "An AI chatbot modelled on a real person has gone viral - with some clips of its interactions being viewed more than 70 million times.",
+   "link": "https://www.bbc.co.uk/news/videos/cm7427nlk0yko?at_medium=RSS&at_campaign=rss",
+   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/41c1/live/5e5bbc70-f07b-11f1-a094-5fdc692f3e33.png",
+   "published": "2026-12-05T07:48:33.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
+  {
+   "id": "7hwdjb",
+   "source": "The Guardian",
+   "category": "World",
+   "title": "Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana",
+   "summary": "Steven Mylrea and his dog buzzed Havana in an ultralight seaplane on Friday, before returning to Florida airport A Canadian man and his dog buzzed Havana in an ultralight seaplane on Friday, scattering pamphlets calling for the overthrow of Cuba’s communist government, and dropping strips of beef jerky. The action angered the Cuban government, with President Miguel Diaz Canel calling it “a clear counter-revolutionary provocation that is part of an escalating pattern of aggression”. At least one Cuban military jet was seen streaking above the city in an effort to chase Mylrea off. Continue…",
+   "link": "https://www.theguardian.com/world/2026/dec/05/cuba-freedom-leaflets-havana-canada-pilot",
+   "thumb": "https://i.guim.co.uk/img/media/ffc7008d27ff90b12c66076f041a6ae1dc7cb443/64_0_1920_1536/master/1920.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=a10eb51b470be4e974e79d990807f730",
+   "published": "2026-12-05T06:33:58.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
+  },
   {
    "id": "ajebyd",
    "source": "BBC News",
@@ -62,6 +425,17 @@
    "thumb": "",
    "published": "2026-12-05T01:21:19.000Z",
    "fetchedAt": "2026-12-05T02:56:37.382Z"
+  },
+  {
+   "id": "4vwr9y",
+   "source": "CNBC",
+   "category": "Business",
+   "title": "The Path: A mother's fight to treat Angelman Syndrome",
+   "summary": "Allyson Berent joins Becky Quick on The Path to discuss her push to expand access to an experimental treatment for Angelman that helped her daughter.",
+   "link": "https://www.cnbc.com/2026/12/04/the-path-a-mothers-fight-to-treat-angelman-syndrome.html",
+   "thumb": "",
+   "published": "2026-12-05T00:25:32.000Z",
+   "fetchedAt": "2026-12-06T02:25:10.774Z"
   },
   {
    "id": "13go7cs",
@@ -154,7 +528,7 @@
   {
    "id": "3i8kai",
    "source": "BBC News",
-   "category": "Technology",
+   "category": "Business",
    "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
    "summary": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
    "link": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
@@ -5223,17 +5597,6 @@
    "fetchedAt": "2026-11-23T01:48:32.695Z"
   },
   {
-   "id": "tcazom",
-   "source": "BBC News",
-   "category": "World",
-   "title": "Russia-bound ship towed away after it was attacked in Gulf of Finland",
-   "summary": "Finnish defence forces say that Ukraine was likely behind the drone strike on Saturday. Kyiv has yet to comment.",
-   "link": "https://www.bbc.co.uk/news/articles/cj752ddve27ko?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d6f9/live/a55b16b0-e66d-11f1-9e24-791c5321ff0f.jpg",
-   "published": "2026-11-22T17:18:26.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
    "id": "hdset4",
    "source": "CNBC",
    "category": "Business",
@@ -5399,50 +5762,6 @@
    "fetchedAt": "2026-11-23T01:48:32.695Z"
   },
   {
-   "id": "9uvdch",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Moviegoers head for the exits as quake strikes Peru",
-   "summary": "Moviegoers head for the exits as quake strikes Peru",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/11/22/moviegoers-head-for-the-exits-as-quake-strikes-peru?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-22T01:07:19.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "175iz4r",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Clashes erupt across France in another night of protest",
-   "summary": "French police charged to disperse crowds on Saturday as the country faced a sixth weekend of demonstrations.",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/11/22/clashes-erupt-across-france-in-another-night-of-protest?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-22T00:37:32.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1okvwye",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "California train burglars carefully executed heists for ‘staggering’ $22m haul",
-   "summary": "US justice department brings charges against group after at least 36 trains burglarized for shoes and tools Fourteen people in southern California have been accused of burglarizing more than $22m worth of goods from moving freight trains, in a plot reminiscent of the US old west, when outlaws and bandits wreaked havoc on the nascent railroad industry. The justice department has brought railroad theft charges against the group for raiding at least 36 trains and selling thousands of stolen Nike sneakers, among other products, on the black market. Continue reading...",
-   "link": "https://www.theguardian.com/us-news/2026/nov/21/california-arrests-train-heists",
-   "thumb": "https://i.guim.co.uk/img/media/5ede69a09f6e896c3d80e8c1a9e10ee694c31d87/165_0_4549_3641/master/4549.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=b142203b498cf08b568ef7df909dfd34",
-   "published": "2026-11-22T00:20:41.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1iiojjw",
-   "source": "BBC News",
-   "category": "World",
-   "title": "FBI reportedly investigating apparent hack of its criminal database",
-   "summary": "The National Crime Information Center database is used by federal and local law enforcement to share information.",
-   "link": "https://www.bbc.co.uk/news/articles/cvze7de86pk3o?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3fd7/live/9009b220-e58d-11f1-99a1-253766e7ad8b.jpg",
-   "published": "2026-11-22T00:10:44.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
    "id": "1htgnha",
    "source": "BBC News",
    "category": "Business",
@@ -5452,314 +5771,6 @@
    "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fb80/live/784ad260-e4e1-11f1-99b6-a35a62fa4264.jpg",
    "published": "2026-11-22T00:04:07.000Z",
    "fetchedAt": "2026-11-23T01:48:32.695Z"
-  },
-  {
-   "id": "1fq7gcp",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Iran war live: Iran targets US bases in Bahrain; Houthi strikes continue",
-   "summary": "Bahrain has condemned Iran's strikes on US military assets in the Gulf country, as Houthis keep Saudi Arabia on edge.",
-   "link": "https://www.aljazeera.com/news/liveblog/2026/11/21/iran-war-live-iran-targets-us-military-in-bahrain-houthi-strikes-continue?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-21T23:59:03.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "yx65q6",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Lebanese president demands Israel withdrawal, decries Iran’s interference",
-   "summary": "Joseph Aoun says 'two fundamental obstacles, inseparably linked' mean Lebanon cannot fully celebrate its independence.",
-   "link": "https://www.aljazeera.com/news/2026/11/21/lebanese-president-demands-israel-withdrawal-decries-irans-interference?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-21T23:44:00.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "jxmofw",
-   "source": "BBC News",
-   "category": "World",
-   "title": "Mexican drug lord on FBI's 10 most wanted list arrested in shoot-out",
-   "summary": "Fausto Isidro \"Chapo Idisro\" Meza Flores, who is accused of drug trafficking and torture, is detained after gun fight with authorities.",
-   "link": "https://www.bbc.co.uk/news/articles/ckz749ey0r75o?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5701/live/7ac9e270-e5ad-11f1-99a1-253766e7ad8b.jpg",
-   "published": "2026-11-21T23:31:17.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "h8w7h2",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Iran faces a ‘silent economic war’, says Iranian president",
-   "summary": "Iran faces a ‘silent economic war’, says Iranian president",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/11/21/iran-faces-a-silent-economic-war-says-iranian-president?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-21T23:18:14.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1uzhkr3",
-   "source": "BBC News",
-   "category": "World",
-   "title": "Fight over fossil fuels leaves COP31 climate talks in deadlock",
-   "summary": "Countries from nearly 200 countries are in a deadlock to try and get a new global climate agreement.",
-   "link": "https://www.bbc.co.uk/news/articles/c6ly5w40eg07o?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5253/live/c9ca5500-e579-11f1-a5f6-b3028adf2d6d.jpg",
-   "published": "2026-11-21T22:19:43.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1r2d2t0",
-   "source": "Al Jazeera",
-   "category": "World",
-   "title": "Bahrain says Iranian attack hits industrial facility",
-   "summary": "Bahrain says Iranian attack hits industrial facility",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/11/21/bahrain-says-iranian-attack-hits-industrial-facility?traffic_source=rss",
-   "thumb": "",
-   "published": "2026-11-21T22:02:03.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1e6z5lv",
-   "source": "NPR",
-   "category": "World",
-   "title": "What did Xi Jinping get from the bear hug with Trump at the Shenzhen summit?",
-   "summary": "NPR's Rob Schmitz speaks with Robert Daly, director of the program on US China relations at University of Maryland's School of Public Policy, about President Trump's trip to China this week.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6048741/what-did-xi-jinping-get-from-the-bear-hug-with-trump-at-the-shenzhen-summit",
-   "thumb": "",
-   "published": "2026-11-21T22:01:42.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "wyx0pj",
-   "source": "NPR",
-   "category": "World",
-   "title": "Highlights and challenges from covering an historic month in South America",
-   "summary": "NPR's South America Correspondent discusses her work covering an historic election upset and a papal visit.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6044647/highlights-and-challenges-from-covering-an-historic-month-in-south-america",
-   "thumb": "",
-   "published": "2026-11-21T22:01:35.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "842vfh",
-   "source": "NPR",
-   "category": "World",
-   "title": "A grieving family in Lebanon returns to their village",
-   "summary": "In Southern Lebanon, the Army is taking over after Israeli forces withdraw. One grieving family returns to their village to find almost everything in their house destroyed.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6012085/a-grieving-family-in-lebanon-returns-to-their-village",
-   "thumb": "",
-   "published": "2026-11-21T22:01:32.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1rc2mct",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "Two groups verify mathematician’s claim that Claude helped prove mathematics problem",
-   "summary": "Anthropic’s Levent Alpöge says it took six weeks for him using the AI tool to solve 19th-century Riemann hypothesis A mathematician at Anthropic has said that the San Francisco -based artificial intelligence (AI) company’s software has helped crack one of the most important unsolved problems in mathematics – and experts say the claim checks out. Levent Alpöge, a Turkish American mathematician, on Friday posted a note on his personal website saying that Claude, the AI software, had helped prove the Riemann hypothesis. He says that Claude helped develop a solution to the problem during the…",
-   "link": "https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai",
-   "thumb": "https://i.guim.co.uk/img/media/d3154f68df589c297fc3d173e2bb3d95faca05c9/530_0_4678_3742/master/4678.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=2be6ea0855df616ea30ffc89afed2e1f",
-   "published": "2026-11-21T20:15:57.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "19463w6",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "Climate talks stall as countries mull showdown with Saudi Arabia over fossil fuel phaseout",
-   "summary": "Cop31 summit ‘unravelling’ as governments fail to agree on transition to renewables and aid for developing countries Climate talks reached a standstill on Saturday night in Turkey as some countries mulled whether to force a showdown with Saudi Arabia and its allies over the global need to phase out fossil fuels. The co-conveners of the Cop31 UN climate summit , Australia’s Chris Bowen and Turkey’s Murat Kurum, held meetings with scores of countries throughout Saturday until late evening as the fortnight-long talks overran without resolution, with countries and campaigners growing increasingly…",
-   "link": "https://www.theguardian.com/environment/2026/nov/21/climate-talks-stall-countries-mull-showdown-saudi-arabia-over-fossil-fuels",
-   "thumb": "https://i.guim.co.uk/img/media/e77ce2c4221d9b8e5f5d098b1cd4a32802931e6a/0_0_5594_4477/master/5594.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f89b7724880e3eaf90c6d4de32beab0b",
-   "published": "2026-11-21T19:43:52.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1h07ldm",
-   "source": "NPR",
-   "category": "World",
-   "title": "Cartel leader captured in northern Mexico in a bloody firefight that left 11 dead",
-   "summary": "Fausto Isidro Meza Flores, better known as \"El Chapo Isidro,\" was one of the FBI's most wanted fugitives. His arrest in northwest Mexico on Saturday has sparked violence in the region.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6049672/cartel-boss-el-chapo-isidro-detained",
-   "thumb": "",
-   "published": "2026-11-21T18:08:55.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "78d5ju",
-   "source": "The Guardian",
-   "category": "World",
-   "title": "Alleged Mexican drug cartel boss ‘El Chapo Isidro’ arrested in special forces raid",
-   "summary": "Fausto Isidro Meza Flores was one of FBI’s most wanted fugitives and evaded capture for more than a decade The Mexican military captured one of the FBI’s 10 most wanted fugitives during a special forces raid in the Mexican state of Sinaloa on Friday night. Fausto Isidro Meza Flores, known as “El Chapo Isidro”, was arrested along with two other alleged leaders of his gang after a gun battle that triggered widespread panic in the city of Guasave. Continue reading...",
-   "link": "https://www.theguardian.com/world/2026/nov/21/alleged-mexican-drug-cartel-boss-el-chapo-isidro-meza-flores-arrested",
-   "thumb": "https://i.guim.co.uk/img/media/109833a4d1387ede241180856c6e37007aa8a6a3/264_354_897_717/master/897.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8e424ac24ad3eb43602b54fde7ef7bfb",
-   "published": "2026-11-21T17:46:55.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "16j5p5q",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "Trump says there could be a 'positive spin' from the latest FBI database hack",
-   "summary": "This would make the second recent intrusion into the FBI system.",
-   "link": "https://www.cnbc.com/2026/11/21/trump-fbi-database-hack.html",
-   "thumb": "",
-   "published": "2026-11-21T16:57:34.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1v2qpt0",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "Anthropic’s record IPO collides with tech’s worst week on Wall Street since 2020",
-   "summary": "Anthropic held its historic Nasdaq debut a day before Nvidia's stock closed out its longest weekly losing streak since 2008.",
-   "link": "https://www.cnbc.com/2026/11/21/anthropic-ipo-tech-selloff.html",
-   "thumb": "",
-   "published": "2026-11-21T16:40:05.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "24a02q",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "Tech outages are fueling a new doomsday economy",
-   "summary": "Recent technology outages have left some worried about AI cyberattacks and the U.S. electricity grid. The doomsday economy is heating up as a result.",
-   "link": "https://www.cnbc.com/2026/11/21/emergency-prep-spending-tech-outages.html",
-   "thumb": "",
-   "published": "2026-11-21T15:04:56.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "15h1g16",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "Elon Musk’s lawyer joining Tom Brady in buying Chelsea stake",
-   "summary": "Attorney also representing Joshua Kushner in Uefa battle Clearlake Capital seeking additional investors Elon Musk’s lawyer is joining Tom Brady in buying a stake in Chelsea. The Guardian revealed on Friday that the much-decorated former NFL player is in discussions about purchasing a minority shareholding at Stamford Bridge and can now disclose that Alex Spiro of the New York law firm Quinn Emmanuel is also seeking to buy a stake by investing in Chelsea’s majority owners, Clearlake Capital. Brady and Spiro, who is representing the planned Fifa investor Joshua Kushner in a legal battle against…",
-   "link": "https://www.theguardian.com/football/2026/nov/21/elon-musk-lawyer-tom-brady-nfl-chelsea-stake",
-   "thumb": "https://i.guim.co.uk/img/media/4a6d9a0c629b1a654f5e4b5d8f3b83c83a8c2a6c/0_524_3849_3080/master/3849.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=c572c6036af1847cc71c360ff8879e5c",
-   "published": "2026-11-21T14:20:05.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1ara1j9",
-   "source": "NPR",
-   "category": "World",
-   "title": "Killer robots: U.N. talks fall short of hopes for legally binding rules",
-   "summary": "U.N. talks in Geneva have failed to deliver binding rules on autonomous weapons, as humanitarian groups warn that military AI is advancing far faster than diplomacy.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6047916/killer-robots-un-drones",
-   "thumb": "",
-   "published": "2026-11-21T14:18:17.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "3f4bie",
-   "source": "BBC News",
-   "category": "World",
-   "title": "Zelensky says Crimean Bridge strikes 'fair response' as he meets UK's Streeting",
-   "summary": "Ukraine's president says Kyiv acted after 109 separate Russian aerial attacks on bridges in Ukraine.",
-   "link": "https://www.bbc.co.uk/news/articles/c6wy0qj7w5zqo?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3686/live/9ee585d0-e5a6-11f1-99b6-a35a62fa4264.jpg",
-   "published": "2026-11-21T13:17:38.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "qoh8gv",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "State and federal battle over prediction markets regulation heats up after midterms",
-   "summary": "States, Congress and the CFTC are escalating the fight over prediction market regulation after the midterms.",
-   "link": "https://www.cnbc.com/2026/11/21/prediction-market-regulation-kalshi-cftc.html",
-   "thumb": "",
-   "published": "2026-11-21T13:12:41.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "qbhi0j",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "Warren Buffett quadruples Thanksgiving gifts: A breakdown of how much wealth he's giving away",
-   "summary": "Warren Buffett more than quadrupled his Thanksgiving donations to four family foundations this year to $5.5 billion.",
-   "link": "https://www.cnbc.com/2026/11/21/warren-buffett-quadruples-thanksgiving-gifts.html",
-   "thumb": "",
-   "published": "2026-11-21T13:01:44.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "vuenmd",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "‘Little room for error’: what a debt-laden cloud computing company says about the AI boom",
-   "summary": "‘Poster child of AI bubble’ CoreWeave symbolises increasingly risky business model of datacentre buildout The Egyptians had pyramids. The Roman empire had roads. The early 21st-century tech bros have massive buildings full of expensive glass and metal blocks providing the substratum for a powerful inhuman intelligence. Building all those datacentres is taking a while, locals everywhere are angry about them and it is unclear whether the inhuman intelligence inside them is actually going to make their backers rich. Continue reading...",
-   "link": "https://www.theguardian.com/business/2026/nov/21/debt-laden-cloud-computing-company-coreweave-ai-boom",
-   "thumb": "https://i.guim.co.uk/img/media/4ccf3eba2b9600a32c8f0d9bd1554d5d4fe50e67/504_0_5040_4032/master/5040.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=e8d923ad2af9620a6291627751c10ce3",
-   "published": "2026-11-21T13:00:01.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "emqd1",
-   "source": "NPR",
-   "category": "World",
-   "title": "Military analyst Phillips O'Brien on Ukraine and Europe being left out of Trump's talks",
-   "summary": "As President Trump met with Russian and Chinese counterparts, Ukraine and its European allies were left out of the talks. NPR's Scott Simon talks with Phillips O'Brien of St. Andrew's University.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6047379/military-analyst-phillips-obrien-on-ukraine-and-europe-being-left-out-of-trumps-talks",
-   "thumb": "",
-   "published": "2026-11-21T12:40:18.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1pjtra0",
-   "source": "CNBC",
-   "category": "Business",
-   "title": "International first class is over for U.S. airlines. Enter the mega business-class cabin",
-   "summary": "Airlines are opting to build giant business-class cabins with ever-more luxurious suites.",
-   "link": "https://www.cnbc.com/2026/11/21/us-airlines-first-class-business-class.html",
-   "thumb": "",
-   "published": "2026-11-21T12:00:01.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "k5b5lv",
-   "source": "The Guardian",
-   "category": "Business",
-   "title": "Rejoining EU ‘on the table’ as UK makes deals on trade and young people",
-   "summary": "All options open in future talks, says Ed Miliband, while prime minister hails ‘a good day for Britain and Europe’ The UK rejoining the EU could be on the table in informal discussions between Andy Burnham and European leaders in Brussels, Ed Miliband has said. The foreign secretary said “all options” would be examined in the process, after the prime minister agreed deals on trade and young people with the bloc on Friday. Continue reading...",
-   "link": "https://www.theguardian.com/politics/2026/nov/21/rejoining-eu-uk-trade-youth-deals-ed-miliband",
-   "thumb": "https://i.guim.co.uk/img/media/a8ef665b3433b55dbebb6fb4abe465f1500c8ca9/367_0_2860_2288/master/2860.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=b5b6c0873cfe5696645ff5b693cf79db",
-   "published": "2026-11-21T11:33:01.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "1m3oo75",
-   "source": "BBC News",
-   "category": "World",
-   "title": "Denmark accuses Russia of plotting to assassinate US-Ukrainian rapper",
-   "summary": "The Russian embassy in Denmark has denied the allegation, which has led to Russia's defence attaché being expelled.",
-   "link": "https://www.bbc.co.uk/news/articles/cmde1lj4yjxno?at_medium=RSS&at_campaign=rss",
-   "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9834/live/684cb9a0-e527-11f1-b32f-b1f1a32fbf0e.jpg",
-   "published": "2026-11-21T10:26:36.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "2khioe",
-   "source": "NPR",
-   "category": "Business",
-   "title": "Anthropic says it will put humanity first. Will its IPO change that?",
-   "summary": "Critics say now that the AI giant is a public company, its commitment to put safety ahead of commercial success will be tested.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6048678/anthropic-ipo-mission-ai-safety",
-   "thumb": "",
-   "published": "2026-11-21T10:00:00.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
-  },
-  {
-   "id": "7utvf5",
-   "source": "NPR",
-   "category": "Business",
-   "title": "The AI boom had a really bad week — and it's raising loud alarms",
-   "summary": "AI stocks — and the broader markets — got pummeled this week, raising major concerns about the financial system and the wider economy. Here's what to know.",
-   "link": "https://www.npr.org/2026/11/21/nx-s1-6048729/ai-stock-markets-anthropic-nvidia",
-   "thumb": "",
-   "published": "2026-11-21T10:00:00.000Z",
-   "fetchedAt": "2026-11-22T01:24:00.307Z"
   }
  ]
 }
