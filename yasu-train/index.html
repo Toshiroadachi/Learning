@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JR野洲駅 時刻表（平日）</title>
+<meta name="description" content="JR野洲駅の平日の発車時刻。新快速・快速・普通と、野洲始発の電車を色分けして次の2本を表示します。">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="野洲駅 電車">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+:root {
+  --bg: #eef1f8; --surface: #ffffff; --fg: #141a2b; --muted: #636b80; --line: #d4d9e6;
+  --accent: #1e3a8a; --accent-fg: #ffffff; --accent-soft: #dfe5f5;
+  --down: #0f766e; --down-soft: #d9f0ed;
+  /* 種別の色 */
+  --shin: #ea580c; --shin-soft: #ffedd5;   /* 新快速 */
+  --kai: #2563eb; --kai-soft: #dbeafe;     /* 快速 */
+  --fu: #475569; --fu-soft: #e9edf3;       /* 普通 */
+  --tok: #b91c1c; --tok-soft: #fee2e2;     /* 特急 */
+  --start: #16a34a;                        /* 野洲始発 */
+  --font-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e121c; --surface: #171d2b; --fg: #e7ebf5; --muted: #98a1b6; --line: #2a3246;
+    --accent: #7b9cf0; --accent-fg: #0a1020; --accent-soft: #1f2a48; --down: #3fbfb0; --down-soft: #17332f;
+    --shin: #fb923c; --shin-soft: #3a2414; --kai: #60a5fa; --kai-soft: #172a47;
+    --fu: #a3b0c4; --fu-soft: #232a39; --tok: #f87171; --tok-soft: #3b1a1a; --start: #4ade80;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; margin: 0; }
+h1 small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .8rem; color: var(--muted); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; text-align: right; }
+.clock b { color: var(--fg); font-size: 1.2rem; }
+.notice { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+
+/* 種別バッジ */
+.ty { display: inline-block; font-weight: 700; font-size: .78rem; line-height: 1; padding: 4px 7px; border-radius: 6px; color: #fff; background: var(--fu); white-space: nowrap; vertical-align: middle; }
+.ty.shin { background: var(--shin); } .ty.kai { background: var(--kai); } .ty.tok { background: var(--tok); }
+@media (prefers-color-scheme: dark) { .ty { color: #0a1020; } }
+.st { display: inline-block; font-weight: 700; font-size: .78rem; line-height: 1; padding: 3px 6px; border-radius: 6px; border: 1.5px solid var(--start); color: var(--start); white-space: nowrap; vertical-align: middle; }
+
+/* フィルター */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font: inherit; font-size: .9rem; font-weight: 700; border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.filters button:focus-visible, .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* 次の2本 */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card { --c: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.card.down { --c: var(--down); }
+.card .dest { background: var(--c); color: var(--accent-fg); font-family: var(--font-display); font-weight: 700; font-size: .92rem; padding: 8px 12px; }
+.card .body { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.card .t1 { font-family: var(--font-display); font-weight: 900; font-variant-numeric: tabular-nums; font-size: clamp(2rem, 11vw, 2.7rem); line-height: 1.05; }
+.card .meta { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-size: .85rem; }
+.card .w1 { font-weight: 700; font-size: .95rem; }
+.card.soon .w1 { color: #c2410c; }
+.card .t2 { border-top: 1px dashed var(--line); padding-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.card .t2 b { font-variant-numeric: tabular-nums; font-size: 1.15rem; color: var(--muted); }
+.card .t2 small { color: var(--muted); font-size: .8rem; }
+.card .none { font-size: .95rem; color: var(--muted); padding: 6px 0; }
+
+/* 方面タブ */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--line); padding: 4px; border-radius: 12px; }
+.tabs button { font: inherit; font-weight: 700; border: 0; border-radius: 9px; padding: 10px 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+
+/* 時｜分 表 */
+.table { --c: var(--accent); --c-soft: var(--accent-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.table.down { --c: var(--down); --c-soft: var(--down-soft); }
+.table h2 { margin: 0; padding: 12px 16px; font-size: .95rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.table h2 span { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.row { display: grid; grid-template-columns: 54px 1fr; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.hour { background: var(--c-soft); color: var(--c); font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.mins { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+.min { --k: var(--fu); --k-soft: var(--fu-soft); position: relative; display: flex; flex-direction: column; align-items: center; min-width: 3.1em; padding: 3px 6px 4px; border-radius: 9px; background: var(--k-soft); border: 2px solid transparent; }
+.min.shin { --k: var(--shin); --k-soft: var(--shin-soft); }
+.min.kai { --k: var(--kai); --k-soft: var(--kai-soft); }
+.min.tok { --k: var(--tok); --k-soft: var(--tok-soft); }
+.min .mm { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.4rem; line-height: 1.1; color: var(--k); }
+.min .dd { font-size: .68rem; line-height: 1.1; color: var(--muted); white-space: nowrap; }
+.min.start::after { content: "始"; position: absolute; top: -7px; right: -6px; font-size: .66rem; font-weight: 700; line-height: 1; padding: 3px; border-radius: 50%; background: var(--start); color: #fff; }
+.min.past { opacity: .35; }
+.min.past .mm { text-decoration: line-through; font-weight: 400; }
+.min.is-next { border-color: var(--k); box-shadow: 0 0 0 2px var(--k-soft); }
+.empty { padding: 16px; color: var(--muted); font-size: .92rem; }
+
+.legend { font-size: .8rem; color: var(--muted); display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; margin: 0; }
+
+/* 登録 */
+details.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: .92rem; }
+details.box summary { font-weight: 700; cursor: pointer; }
+details.box p { margin: 8px 0; }
+details.box textarea { width: 100%; min-height: 180px; font: inherit; font-size: .9rem; font-variant-numeric: tabular-nums; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+details.box select { font: inherit; padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+details.box code { background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.actions button { font: inherit; font-weight: 700; border-radius: 9px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+.actions button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+#import-msg { font-weight: 700; }
+
+.install { background: var(--surface); border: 1px dashed var(--accent); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: .92rem; }
+.install strong { color: var(--accent); }
+.install ol { margin: 0; padding-left: 1.3em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>JR野洲駅 時刻表<small>琵琶湖線 ／ 平日ダイヤ</small></h1>
+    <div class="clock"><span id="today"></span><br>現在 <b id="now">--:--</b></div>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <div class="filters" id="filters" role="group" aria-label="種別で絞り込み">
+    <button type="button" data-f="all">すべて</button>
+    <button type="button" data-f="shin">新快速</button>
+    <button type="button" data-f="local">普通・快速</button>
+    <button type="button" data-f="start">野洲始発</button>
+  </div>
+
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="table" id="table"></section>
+
+  <p class="legend">
+    <span><span class="ty shin">新快速</span></span><span><span class="ty kai">快速</span></span><span><span class="ty">普通</span></span>
+    <span><span class="st">始</span> 野洲始発（座りやすい）</span>
+    <span>枠付き＝次の電車</span><span>薄い＝発車済み</span><span id="asof"></span>
+  </p>
+
+  <details class="box" id="import">
+    <summary>時刻表を貼り付けて登録・修正</summary>
+    <p>1行に1本、<code>時刻 種別 行先 始</code> の順で書きます（野洲始発でなければ「始」は不要）。乗換案内サイトの時刻表をコピーして整えて貼るのが簡単です。</p>
+    <p><code>6:00 新快速 姫路 始</code><br><code>6:07 普通 京都</code><br><code>6:15 快速 大阪 始発</code></p>
+    <p>方面：<select id="import-dir"></select></p>
+    <textarea id="import-text" spellcheck="false" placeholder="6:00 新快速 姫路 始"></textarea>
+    <div class="actions">
+      <button type="button" class="primary" id="import-save">この方面に登録</button>
+      <button type="button" id="import-load">今の内容を表示</button>
+      <button type="button" id="import-reset">登録を消して元に戻す</button>
+    </div>
+    <p id="import-msg" aria-live="polite"></p>
+    <p style="color:var(--muted)">登録した内容はこの端末にだけ保存され、timetable.json より優先されます。</p>
+  </details>
+
+  <section class="install" id="install" hidden>
+    <strong>ホーム画面に追加すると、アプリのようにすぐ開けます</strong>
+    <div id="install-steps"></div>
+    <div class="actions">
+      <button type="button" class="primary" id="install-btn" hidden>ホーム画面に追加</button>
+      <button type="button" id="install-close">閉じる</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const pad = n => String(n).padStart(2, "0");
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { const [h, m] = t.split(":").map(Number); return `${h % 24}:${pad(m)}`; };
+const WD = ["日", "月", "火", "水", "木", "金", "土"];
+const LS_DATA = "yasu-train-data", LS_FILTER = "yasu-train-filter", SS_DIR = "yasu-train-dir";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let base = null;      // timetable.json
+let local = {};       // 端末で登録した分 { dirId: trains[] }
+let current = "up";
+let filter = "all";
+try { current = sessionStorage.getItem(SS_DIR) || current; filter = localStorage.getItem(LS_FILTER) || filter; local = JSON.parse(localStorage.getItem(LS_DATA) || "{}"); } catch (e) {}
+
+// 種別 → クラス
+function kind(type) {
+  if (/新快速/.test(type)) return "shin";
+  if (/特急|はるか|びわこ|ひだ|しらさぎ|らくラク/.test(type)) return "tok";
+  if (/快速/.test(type)) return "kai";
+  return "";
+}
+// [時刻, 種別, 行先, 始発] → オブジェクト
+const norm = a => Array.isArray(a) ? { t: a[0], type: a[1] || "普通", dest: a[2] || "", start: !!a[3] } : a;
+
+function directions() {
+  return (base?.directions || []).map(d => {
+    const own = local[d.id];
+    const trains = (own || d.trains || []).map(norm).filter(x => /^\d{1,2}:\d{2}$/.test(x.t)).sort((a, b) => toMin(a.t) - toMin(b.t));
+    return { ...d, trains, isLocal: !!own };
+  });
+}
+function match(x) {
+  if (filter === "shin") return kind(x.type) === "shin";
+  if (filter === "local") return kind(x.type) === "" || kind(x.type) === "kai";
+  if (filter === "start") return x.start;
+  return true;
+}
+
+async function load() {
+  try { base = await (await fetch("timetable.json", { cache: "no-cache" })).json(); }
+  catch (e) { base = base || { directions: [{ id: "up", name: "京都・大阪方面", trains: [] }, { id: "down", name: "米原・彦根方面", trains: [] }] }; }
+  buildTabs();
+  render();
+}
+
+function buildTabs() {
+  const tabs = document.getElementById("tabs"), sel = document.getElementById("import-dir");
+  tabs.innerHTML = ""; sel.innerHTML = "";
+  if (!base.directions.some(d => d.id === current)) current = base.directions[0]?.id;
+  base.directions.forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = d.id; b.textContent = d.name;
+    b.addEventListener("click", () => { current = d.id; try { sessionStorage.setItem(SS_DIR, current); } catch (e) {} render(); });
+    tabs.appendChild(b);
+    sel.add(new Option(d.name, d.id));
+  });
+}
+document.querySelectorAll("#filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f; try { localStorage.setItem(LS_FILTER, filter); } catch (e) {} render();
+}));
+
+function waitText(diff) {
+  if (diff <= 0) return "まもなく発車";
+  if (diff < 60) return `あと ${diff} 分`;
+  return `あと ${Math.floor(diff / 60)} 時間 ${diff % 60} 分`;
+}
+const badges = x => `<span class="ty ${kind(x.type)}">${esc(x.type)}</span>${x.start ? ' <span class="st">始</span>' : ""}`;
+
+function render() {
+  if (!base) return;
+  const d = new Date();
+  // 0〜2時台は前日のダイヤの続き（24時台として扱う）
+  const late = d.getHours() < 3;
+  const svc = late ? new Date(d.getTime() - 86400000) : d;
+  const now = d.getHours() * 60 + d.getMinutes() + (late ? 1440 : 0);
+  const running = svc.getDay() !== 0 && svc.getDay() !== 6;
+  document.getElementById("now").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  document.getElementById("today").textContent = `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`;
+  document.getElementById("asof").textContent = base.asOf ? `時刻：${base.asOf} 時点` : "";
+  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+
+  const dirs = directions();
+  const hasData = dirs.some(r => r.trains.length);
+  const notice = document.getElementById("notice");
+  notice.hidden = hasData && running;
+  if (!hasData) notice.innerHTML = "時刻がまだ登録されていません。下の「時刻表を貼り付けて登録・修正」から入れてください（または timetable.json に追加）。";
+  else if (!running) notice.textContent = "今日は土日です。下は平日の時刻表です（祝日もこのアプリでは平日扱い）。";
+
+  document.getElementById("cards").innerHTML = dirs.map(r => {
+    const list = r.trains.filter(match);
+    const up = running ? list.filter(x => toMin(x.t) >= now) : [];
+    let body;
+    if (!r.trains.length) body = `<div class="none">時刻未登録</div>`;
+    else if (!list.length) body = `<div class="none">この条件の電車はありません</div>`;
+    else if (!running) body = `<div class="none">土日は平日ダイヤではありません</div>`;
+    else if (!up.length) body = `<div class="none">本日の該当電車は<br>終了しました</div>`;
+    else {
+      const a = up[0], b = up[1];
+      body = `<div class="t1">${fmt(a.t)}</div><div class="meta">${badges(a)} <span>${esc(a.dest)}${a.dest ? "行" : ""}</span></div><div class="w1">${waitText(toMin(a.t) - now)}</div>` +
+        (b ? `<div class="t2"><b>次 ${fmt(b.t)}</b><div class="meta">${badges(b)} <small>${esc(b.dest)}${b.dest ? "行" : ""}・${toMin(b.t) - now}分後</small></div></div>`
+           : `<div class="t2"><small>これが最終です</small></div>`);
+    }
+    const soon = up.length && toMin(up[0].t) - now <= 5 ? " soon" : "";
+    return `<article class="card ${r.id}${soon}"><div class="dest">${esc(r.name)}</div><div class="body">${body}</div></article>`;
+  }).join("");
+
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === current)));
+  const route = dirs.find(r => r.id === current);
+  const tbl = document.getElementById("table");
+  if (!route) { tbl.innerHTML = ""; return; }
+  tbl.className = "table " + route.id;
+  const list = route.trains.filter(match);
+  const nextT = running ? list.find(x => toMin(x.t) >= now) : null;
+  const byHour = {};
+  list.forEach(x => (byHour[Math.floor(toMin(x.t) / 60)] ||= []).push(x));
+  const rows = Object.keys(byHour).map(Number).sort((a, b) => a - b).map(h => `
+    <div class="row"><div class="hour">${h % 24}</div><div class="mins">${byHour[h].map(x => {
+      const cls = [kind(x.type), x.start ? "start" : "", x === nextT ? "is-next" : (running && toMin(x.t) < now ? "past" : "")].join(" ");
+      const label = `${fmt(x.t)} ${x.type} ${x.dest}${x.dest ? "行" : ""}${x.start ? "（野洲始発）" : ""}`;
+      return `<span class="min ${cls}" title="${esc(label)}" aria-label="${esc(label)}"><span class="mm">${x.t.split(":")[1]}</span><span class="dd">${esc(x.dest.slice(0, 3))}</span></span>`;
+    }).join("")}</div></div>`).join("");
+  const counts = `全${list.length}本` + (filter === "all" ? `（新快速${list.filter(x => kind(x.type) === "shin").length}・野洲始発${list.filter(x => x.start).length}）` : "");
+  tbl.innerHTML = `<h2>${esc(route.name)}（平日）<span>${counts}${route.isLocal ? " ｜ 端末に登録した時刻" : ""}</span></h2>` +
+    (rows || `<div class="empty">${route.trains.length ? "この条件の電車はありません。" : "時刻が未登録です。"}</div>`);
+}
+
+// ---- 貼り付け登録 ----
+function parse(text) {
+  const out = [], bad = [];
+  text.split(/\r?\n/).forEach(line => {
+    const s = line.replace(/[０-９：]/g, c => c === "：" ? ":" : String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim();
+    if (!s) return;
+    const m = s.match(/(\d{1,2})\s*[:時]\s*(\d{2})/);
+    if (!m) { bad.push(line); return; }
+    let h = Number(m[1]); const mi = Number(m[2]);
+    if (h < 3) h += 24;   // 深夜0〜2時台は最後に並べる
+    let rest = s.replace(m[0], " ");
+    const start = /始発|野洲始|(^|\s)始(\s|$)|[●◆◎]/.test(rest);
+    rest = rest.replace(/野洲始発|始発|(^|\s)始(?=\s|$)|[●◆◎]/g, " ");
+    const tm = rest.match(/新快速|特急[^\s]*|快速|普通|各停|各駅停車/);
+    const type = tm ? (/各/.test(tm[0]) ? "普通" : tm[0]) : "普通";
+    if (tm) rest = rest.replace(tm[0], " ");
+    const dest = (rest.match(/[^\s　,、]+/g) || []).join("").replace(/行き?$/, "");
+    out.push([`${pad(h)}:${pad(mi)}`, type, dest, start ? 1 : 0]);
+  });
+  return { out, bad };
+}
+const msg = t => document.getElementById("import-msg").textContent = t;
+function saveLocal() { try { localStorage.setItem(LS_DATA, JSON.stringify(local)); } catch (e) {} }
+document.getElementById("import-save").addEventListener("click", () => {
+  const dir = document.getElementById("import-dir").value;
+  const { out, bad } = parse(document.getElementById("import-text").value);
+  if (!out.length) { msg("時刻を読み取れませんでした。「6:00 新快速 姫路 始」の形で書いてください。"); return; }
+  local[dir] = out; saveLocal();
+  current = dir; render();
+  msg(`${out.length}本を登録しました。` + (bad.length ? `（読めなかった行 ${bad.length}行：${bad.slice(0, 3).join(" / ")}）` : ""));
+});
+document.getElementById("import-load").addEventListener("click", () => {
+  const dir = document.getElementById("import-dir").value;
+  const r = directions().find(x => x.id === dir);
+  document.getElementById("import-text").value = (r?.trains || []).map(x => `${fmt(x.t)} ${x.type} ${x.dest}${x.start ? " 始" : ""}`).join("\n");
+  msg("");
+});
+document.getElementById("import-reset").addEventListener("click", () => {
+  const dir = document.getElementById("import-dir").value;
+  if (!local[dir]) { msg("この方面は端末に登録されていません。"); return; }
+  if (!confirm("この方面の登録を消して timetable.json の時刻に戻しますか？")) return;
+  delete local[dir]; saveLocal(); render(); msg("元に戻しました。");
+});
+
+load();
+setInterval(render, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+// ---- ホーム画面に追加（PWA） ----
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+(function () {
+  const box = document.getElementById("install"), steps = document.getElementById("install-steps"), btn = document.getElementById("install-btn");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("yasu-train-install-dismissed") === "1"; } catch (e) {}
+  if (standalone || dismissed) return;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  steps.innerHTML = isIOS
+    ? "<ol><li>Safari で開く</li><li>画面下の共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」→「追加」</li></ol>"
+    : "<ol><li>ブラウザのメニュー（︙）を開く</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li></ol>";
+  box.hidden = false;
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  btn.addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    const { outcome } = await deferred.userChoice;
+    deferred = null; btn.hidden = true;
+    if (outcome === "accepted") box.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { box.hidden = true; });
+  document.getElementById("install-close").addEventListener("click", () => {
+    box.hidden = true; try { localStorage.setItem("yasu-train-install-dismissed", "1"); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
